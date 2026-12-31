@@ -1,0 +1,170 @@
+[
+  {
+    "key": "cat",
+    "name": "Shorthair",
+    "group": "Cats",
+    "coats": 6,
+    "template": "native"
+  },
+  {
+    "key": "mainecoon",
+    "name": "Maine Coon",
+    "group": "Cats",
+    "coats": 6,
+    "template": "native"
+  },
+  {
+    "key": "longhair",
+    "name": "Longhair",
+    "group": "Cats",
+    "coats": 1,
+    "template": "longhair"
+  },
+  {
+    "key": "siamese",
+    "name": "Siamese",
+    "group": "Cats",
+    "coats": 5,
+    "template": "native"
+  },
+  {
+    "key": "dog",
+    "name": "Dog",
+    "group": "Dogs",
+    "coats": 6,
+    "template": "native"
+  },
+  {
+    "key": "pug",
+    "name": "Pug",
+    "group": "Dogs",
+    "coats": 5,
+    "template": "native"
+  },
+  {
+    "key": "dachshund",
+    "name": "Dachshund",
+    "group": "Dogs",
+    "coats": 5,
+    "template": "native"
+  },
+  {
+    "key": "golden",
+    "name": "Golden retriever",
+    "group": "Dogs",
+    "coats": 1,
+    "template": "native"
+  },
+  {
+    "key": "schnauzer",
+    "name": "Schnauzer",
+    "group": "Dogs",
+    "coats": 3,
+    "template": "canine"
+  },
+  {
+    "key": "hamster",
+    "name": "Hamster",
+    "group": "Small pets",
+    "coats": 5,
+    "template": "native"
+  },
+  {
+    "key": "mouse",
+    "name": "Mouse",
+    "group": "Small pets",
+    "coats": 6,
+    "template": "native"
+  },
+  {
+    "key": "rabbit",
+    "name": "Rabbit",
+    "group": "Small pets",
+    "coats": 5,
+    "template": "native"
+  },
+  {
+    "key": "fox",
+    "name": "Fox",
+    "group": "Wildlife",
+    "coats": 1,
+    "template": "native"
+  },
+  {
+    "key": "redpanda",
+    "name": "Red panda",
+    "group": "Wildlife",
+    "coats": 1,
+    "template": "native"
+  },
+  {
+    "key": "tiger",
+    "name": "Tiger",
+    "group": "Wildlife",
+    "coats": 3,
+    "template": "tiger"
+  },
+  {
+    "key": "jumping",
+    "name": "Jumping spider",
+    "group": "Spiders",
+    "coats": 6,
+    "template": "native"
+  },
+  {
+    "key": "tarantula",
+    "name": "Tarantula",
+    "group": "Spiders",
+    "coats": 6,
+    "template": "native"
+  },
+  {
+    "key": "widow",
+    "name": "Black widow",
+    "group": "Spiders",
+    "coats": 5,
+    "template": "native"
+  },
+  {
+    "key": "crab",
+    "name": "Crab",
+    "group": "Crustaceans",
+    "coats": 1,
+    "template": "native"
+  },
+  {
+    "key": "studio",
+    "name": "Studio Cat",
+    "group": "Wildlife",
+    "coats": 1,
+    "template": "studio"
+  },
+  {
+    "key": "penguin",
+    "name": "Penguin",
+    "group": "Wildlife",
+    "coats": 1,
+    "template": "articulated"
+  },
+  {
+    "key": "elephant",
+    "name": "Elephant",
+    "group": "Wildlife",
+    "coats": 1,
+    "template": "articulated"
+  },
+  {
+    "key": "portable",
+    "name": "Puff",
+    "group": "Portable",
+    "coats": 1,
+    "template": "portable"
+  },
+  {
+    "key": "hybrid",
+    "name": "Sprout",
+    "group": "Hybrid",
+    "coats": 1,
+    "template": "portable"
+  }
+]

@@ -1,0 +1,20 @@
+# Allow only public Skill files. Keep generated pets and previews outside this tree.
+*
+!/.gitignore
+!/README.md
+!/README.zh-CN.md
+!/SKILL.md
+!/agents/
+!/agents/openai.yaml
+!/assets/
+!/assets/catalog.json
+!/references/
+!/references/*.md
+!/references/meow.schema.json
+!/scripts/
+!/scripts/meow
+!/scripts/board
+!/scripts/sheet.js
+!/scripts/self-check.js
+
+!/scripts/meow.js

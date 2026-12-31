@@ -1,0 +1,95 @@
+#!/bin/zsh
+set -eu
+root=${0:A:h:h}
+app=${MEOW_APP:-}
+if [[ "${1:-}" == "--app" ]]; then
+  if (( $# < 3 )) || [[ -z "$2" ]]; then print -u2 'Usage: meow --app /path/Meow.app COMMAND'; exit 2; fi
+  app=$2
+  shift 2
+fi
+# Match the exact product/version/build, even when the path was specified.
+supported_build() {
+  local info="$1/Contents/Info.plist" identifier version build
+  local starter="$1/Contents/Resources/creator/templates/hybrid.json"
+  [[ -x "$1/Contents/MacOS/Meow" && -f "$1/Contents/Resources/creator/species.js" && -f "$info" ]] || return 1
+  identifier=$(/usr/bin/plutil -extract CFBundleIdentifier raw "$info") || return 1
+  [[ "${2:-}" != auto || "$identifier" == local.ryan.meow.stage1 ]] || return 1
+  version=$(/usr/bin/plutil -extract CFBundleShortVersionString raw "$info") || return 1
+  build=$(/usr/bin/plutil -extract CFBundleVersion raw "$info") || return 1
+  case "$identifier/$version/$build" in
+    local.ryan.meow.stage1/1.0.0/20|local.ryan.meow.petformat1/1.5.0/19|local.ryan.meow.stage1/1.5.0/19|local.ryan.meow.stage1/1.3.0/18|local.ryan.meow.hybrid17/1.3.0/17|local.ryan.meow.stage1/1.2.0/16)
+      if [[ "$build" != 16 ]]; then
+        [[ -f "$starter" &&
+           -f "$1/Contents/Resources/web/lib/hybrid-vm.js" &&
+           -f "$1/Contents/Resources/web/lib/hybrid.js" ]] || return 1
+        # Build 19 also identifies the shipped SDK 5. Never share review
+        # records with the local SDK 6 build, even at the same app version.
+        if /usr/bin/plutil -extract version raw "$starter" >/dev/null 2>&1; then
+          [[ ( "$build" == 20 || "$build" == 19 ) &&
+             "$(/usr/bin/plutil -extract version raw -expect string "$starter")" == 1.0 &&
+             "$(/usr/bin/plutil -extract template raw "$starter")" == portable &&
+             "$(/usr/bin/plutil -extract plugins.api raw "$starter")" == 1 ]] || return 1
+          build="$build/6"
+        else
+          [[ "$build" != 20 && "$identifier" != local.ryan.meow.petformat1 &&
+             "$(/usr/bin/plutil -extract revision raw "$starter")" == 5 &&
+             "$(/usr/bin/plutil -extract template raw "$starter")" == hybrid ]] || return 1
+        fi
+      fi
+      [[ -f "$1/Contents/Resources/creator/templates/longhair.json" &&
+         -f "$1/Contents/Resources/creator/templates/portable.json" &&
+         -f "$1/Contents/Resources/web/lib/portable.js" &&
+         -f "$1/Contents/Resources/web/lib/portable-format.js" &&
+         -f "$1/Contents/Resources/web/lib/portable-shapes.js" &&
+         -f "$1/Contents/Resources/web/lib/portable-motion.js" ]] || return 1 ;;
+    local.ryan.meow.stage1/1.1.4/14|local.ryan.meow.stage1/1.1.3/13|local.ryan.meow.stage1/1.1.2/12|local.ryan.meow.stage1/1.1.1/11|local.ryan.meow.longhair/1.1.0/10)
+      [[ -f "$1/Contents/Resources/creator/templates/longhair.json" ]] || return 1 ;;
+    local.ryan.meow.stage1/1.1.0/9) ;;
+    *) return 1 ;;
+  esac
+  print -r -- "$build"
+}
+selected=''
+if [[ -n "$app" ]]; then
+  selected=$(supported_build "$app") || selected=''
+else
+  # Prefer the new release in any location. Never auto-select a test build.
+  for candidate in /Applications/Meow.app "$HOME/Applications/Meow.app" "$root:h/Meow.app"; do
+    build=$(supported_build "$candidate" auto) || continue
+    # The release build deliberately restarts at version 1.0.0.
+    if [[ "$build" == 20/6 ]]; then app=$candidate; selected=$build; break; fi
+    if [[ "$build" == 19/6 || -z "$selected" ]] || (( ${build%%/*} > ${selected%%/*} )); then
+      app=$candidate
+      selected=$build
+    fi
+  done
+fi
+if [[ -z "$selected" ]]; then
+  print -u2 'Install Meow 1.0.0 (Build 20) or select a compatible app with --app or MEOW_APP.'
+  exit 2
+fi
+case "${1:-}" in
+  new)
+    if [[ "${2:-}" == hybrid && "$selected" != 20/6 && "$selected" != 19/6 && "$selected" != 19 && "$selected" != 18 && "$selected" != 17 ]]; then
+      print -u2 'Plug-in projects need SDK 6 or SDK 5. Select the matching app with --app or MEOW_APP.'
+      exit 2
+    fi
+    if [[ "$selected" != 16 && "$selected" != 20/6 && "$selected" != 19/6 && "$selected" != 19 && "$selected" != 18 && "$selected" != 17 && ( "${2:-}" == portable || "${2:-}" == --from ) ]]; then
+      print -u2 'Portable pets and new --from need SDK 6, 5 or 4. Select a compatible app with --app or MEOW_APP.'
+      exit 2
+    fi
+    if [[ "${2:-}" == longhair && "$selected" == 9 ]]; then
+      print -u2 'Build 9 cannot create Longhair pets. Use Meow 1.0.0 (Build 20) for new projects.'
+      exit 2
+    fi ;;
+  checklist|begin-motion)
+    if (( $# != 2 )); then print -u2 "Usage: meow $1 REPORT_DIR"; exit 2; fi
+    exec /usr/bin/osascript -l JavaScript "${0:A:h}/self-check.js" "$1" "$2" "$selected" ;;
+  verify-delivery)
+    if (( $# != 4 )) || [[ "$3" != --report ]]; then
+      print -u2 'Usage: meow verify-delivery PET.meow --report REPORT_DIR'; exit 2
+    fi
+    "$app/Contents/MacOS/Meow" creator review "$2" --report "$4" > /dev/null
+    exec /usr/bin/osascript -l JavaScript "${0:A:h}/self-check.js" verify "$4" "$selected" ;;
+esac
+exec "$app/Contents/MacOS/Meow" creator "$@"

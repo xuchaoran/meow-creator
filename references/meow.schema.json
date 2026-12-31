@@ -1,0 +1,7819 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Meow Pet Format 1.0 and legacy R3, R4 and R5 profiles",
+  "description": "Creator SDK 6 writes Meow Pet Format 1.0. Legacy readers use schema 2. Run the matching SDK to check the 131072-byte limit, duplicate keys, labels, references, operator syntax, resource limits, audio and rendering. The SDK also checks plug-in grammar, call sites and module activation.",
+  "$defs": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 24,
+      "pattern": "^[a-z][a-z0-9-]{0,23}(?![\\s\\S])"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^(?![\\u0020\\u00a0\\u1680\\u2000-\\u200a\\u202f\\u205f\\u3000])(?!.*[\\u0020\\u00a0\\u1680\\u2000-\\u200a\\u202f\\u205f\\u3000]$)[^\\u0000-\\u001f\\u007f-\\u009f\\u2028\\u2029<>&\"']+(?![\\s\\S])",
+      "description": "Use a short English display name. Swift checks the character set, byte and grapheme limits, surrounding spaces and control characters."
+    },
+    "color": {
+      "type": "string",
+      "minLength": 7,
+      "maxLength": 7,
+      "pattern": "^#[0-9a-fA-F]{6}(?![\\s\\S])"
+    },
+    "distance": {
+      "type": "number",
+      "minimum": -64,
+      "maximum": 64
+    },
+    "radius": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 40
+    },
+    "angle": {
+      "type": "number",
+      "minimum": -3.141592653589793,
+      "maximum": 3.141592653589793
+    },
+    "arc": {
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 3.141592653589793
+    },
+    "fraction": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "degree": {
+      "type": "number",
+      "minimum": -360,
+      "maximum": 360
+    },
+    "scale": {
+      "type": "number",
+      "minimum": 0.25,
+      "maximum": 2
+    },
+    "point": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "$ref": "#/$defs/distance"
+      }
+    },
+    "radiusPair": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "$ref": "#/$defs/radius"
+      }
+    },
+    "coat": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "$ref": "#/$defs/name"
+        },
+        "fur": {
+          "$ref": "#/$defs/color"
+        },
+        "rim": {
+          "$ref": "#/$defs/color"
+        },
+        "eye": {
+          "$ref": "#/$defs/color"
+        },
+        "pupil": {
+          "$ref": "#/$defs/color"
+        },
+        "lid": {
+          "$ref": "#/$defs/color"
+        },
+        "mouth": {
+          "$ref": "#/$defs/color"
+        },
+        "band": {
+          "$ref": "#/$defs/color"
+        },
+        "light": {
+          "$ref": "#/$defs/color"
+        },
+        "nose": {
+          "$ref": "#/$defs/color"
+        },
+        "spin": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "items": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 255
+            }
+          }
+        },
+        "outline": {
+          "$ref": "#/$defs/color"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "fur",
+        "rim",
+        "eye",
+        "pupil",
+        "lid",
+        "mouth",
+        "band",
+        "light",
+        "nose",
+        "spin"
+      ],
+      "additionalProperties": false
+    },
+    "dim": {
+      "type": "object",
+      "properties": {
+        "skull": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "$ref": "#/$defs/radius"
+          }
+        },
+        "thigh": {
+          "$ref": "#/$defs/radius"
+        },
+        "shin": {
+          "$ref": "#/$defs/radius"
+        },
+        "upper": {
+          "$ref": "#/$defs/radius"
+        },
+        "fore": {
+          "$ref": "#/$defs/radius"
+        },
+        "tailLen": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 120
+        },
+        "tailR0": {
+          "$ref": "#/$defs/radius"
+        },
+        "tailR1": {
+          "$ref": "#/$defs/radius"
+        },
+        "eyeAz": {
+          "$ref": "#/$defs/angle"
+        },
+        "eyeEl": {
+          "$ref": "#/$defs/angle"
+        },
+        "eyeR": {
+          "$ref": "#/$defs/radius"
+        },
+        "tailN": {
+          "const": 11
+        },
+        "spinEl": {
+          "$ref": "#/$defs/angle"
+        },
+        "spinR": {
+          "$ref": "#/$defs/radius"
+        },
+        "spokeL": {
+          "$ref": "#/$defs/radius"
+        },
+        "spokeW": {
+          "$ref": "#/$defs/radius"
+        }
+      },
+      "required": [
+        "skull",
+        "thigh",
+        "shin",
+        "upper",
+        "fore",
+        "tailLen",
+        "tailR0",
+        "tailR1",
+        "eyeAz",
+        "eyeEl",
+        "eyeR",
+        "tailN",
+        "spinEl",
+        "spinR",
+        "spokeL",
+        "spokeW"
+      ],
+      "additionalProperties": false
+    },
+    "body": {
+      "type": "object",
+      "properties": {
+        "pelvis": {
+          "$ref": "#/$defs/radiusPair"
+        },
+        "mid": {
+          "$ref": "#/$defs/radiusPair"
+        },
+        "chest": {
+          "$ref": "#/$defs/radiusPair"
+        },
+        "neck": {
+          "$ref": "#/$defs/radiusPair"
+        },
+        "front": {
+          "$ref": "#/$defs/radiusPair"
+        },
+        "back": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "$ref": "#/$defs/radiusPair"
+          }
+        },
+        "paw": {
+          "$ref": "#/$defs/radius"
+        },
+        "foot": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "$ref": "#/$defs/radius"
+          }
+        }
+      },
+      "required": [
+        "pelvis",
+        "mid",
+        "chest",
+        "neck",
+        "front",
+        "back",
+        "paw",
+        "foot"
+      ],
+      "additionalProperties": false
+    },
+    "swat": {
+      "type": "object",
+      "properties": {
+        "yaw": {
+          "$ref": "#/$defs/degree"
+        },
+        "up": {
+          "$ref": "#/$defs/distance"
+        },
+        "back": {
+          "$ref": "#/$defs/distance"
+        },
+        "tail": {
+          "$ref": "#/$defs/degree"
+        }
+      },
+      "required": [
+        "yaw",
+        "up",
+        "back",
+        "tail"
+      ],
+      "additionalProperties": false
+    },
+    "roll": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "prefixItems": [
+        {
+          "$ref": "#/$defs/degree"
+        },
+        {
+          "$ref": "#/$defs/degree"
+        },
+        {
+          "$ref": "#/$defs/degree"
+        },
+        {
+          "$ref": "#/$defs/distance"
+        }
+      ],
+      "items": false
+    },
+    "ellipsoid": {
+      "type": "object",
+      "properties": {
+        "x": {
+          "$ref": "#/$defs/distance"
+        },
+        "y": {
+          "$ref": "#/$defs/distance"
+        },
+        "z": {
+          "$ref": "#/$defs/distance"
+        },
+        "r": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "$ref": "#/$defs/radius"
+          }
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "z",
+        "r"
+      ],
+      "additionalProperties": false
+    },
+    "motion": {
+      "type": "object",
+      "properties": {
+        "swat": {
+          "$ref": "#/$defs/swat"
+        },
+        "roll": {
+          "$ref": "#/$defs/roll"
+        },
+        "idle": {
+          "type": "object",
+          "properties": {
+            "headAmplitude": {
+              "$ref": "#/$defs/distance"
+            },
+            "headPhase": {
+              "$ref": "#/$defs/angle"
+            },
+            "headHarmonic": {
+              "type": "number",
+              "minimum": 1,
+              "maximum": 8
+            },
+            "tailAmplitude": {
+              "$ref": "#/$defs/degree"
+            },
+            "tailPhase": {
+              "$ref": "#/$defs/angle"
+            }
+          },
+          "required": [
+            "headAmplitude",
+            "headPhase",
+            "headHarmonic",
+            "tailAmplitude",
+            "tailPhase"
+          ],
+          "additionalProperties": false
+        },
+        "walk": {
+          "type": "object",
+          "properties": {
+            "pelvisDrop": {
+              "$ref": "#/$defs/distance"
+            },
+            "chestDrop": {
+              "$ref": "#/$defs/distance"
+            },
+            "bob": {
+              "$ref": "#/$defs/distance"
+            },
+            "headDrop": {
+              "$ref": "#/$defs/distance"
+            },
+            "headForward": {
+              "$ref": "#/$defs/distance"
+            },
+            "tailSwing": {
+              "$ref": "#/$defs/degree"
+            }
+          },
+          "required": [
+            "pelvisDrop",
+            "chestDrop",
+            "bob",
+            "headDrop",
+            "headForward",
+            "tailSwing"
+          ],
+          "additionalProperties": false
+        },
+        "run": {
+          "type": "object",
+          "properties": {
+            "drop": {
+              "$ref": "#/$defs/distance"
+            },
+            "offset": {
+              "$ref": "#/$defs/distance"
+            },
+            "headDrop": {
+              "$ref": "#/$defs/distance"
+            }
+          },
+          "required": [
+            "drop",
+            "offset",
+            "headDrop"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "swat",
+        "roll",
+        "idle",
+        "walk",
+        "run"
+      ],
+      "additionalProperties": false
+    },
+    "stroke": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 12,
+      "items": {
+        "type": "array",
+        "minItems": 2,
+        "maxItems": 2,
+        "items": {
+          "$ref": "#/$defs/distance"
+        }
+      }
+    },
+    "letters": {
+      "type": "object",
+      "properties": {
+        "R": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "prefixItems": [
+            {
+              "$ref": "#/$defs/radius"
+            },
+            {
+              "$ref": "#/$defs/stroke"
+            },
+            {
+              "$ref": "#/$defs/stroke"
+            },
+            {
+              "$ref": "#/$defs/stroke"
+            }
+          ],
+          "items": false
+        },
+        "A": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "prefixItems": [
+            {
+              "$ref": "#/$defs/radius"
+            },
+            {
+              "$ref": "#/$defs/stroke"
+            },
+            {
+              "$ref": "#/$defs/stroke"
+            }
+          ],
+          "items": false
+        }
+      },
+      "required": [
+        "R",
+        "A"
+      ],
+      "additionalProperties": false
+    },
+    "print": {
+      "type": "object",
+      "properties": {
+        "pad": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "array",
+            "minItems": 4,
+            "maxItems": 4,
+            "prefixItems": [
+              {
+                "$ref": "#/$defs/distance"
+              },
+              {
+                "$ref": "#/$defs/distance"
+              },
+              {
+                "$ref": "#/$defs/radius"
+              },
+              {
+                "$ref": "#/$defs/radius"
+              }
+            ],
+            "items": false
+          }
+        },
+        "toes": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "array",
+            "minItems": 5,
+            "maxItems": 5,
+            "prefixItems": [
+              {
+                "$ref": "#/$defs/distance"
+              },
+              {
+                "$ref": "#/$defs/distance"
+              },
+              {
+                "$ref": "#/$defs/radius"
+              },
+              {
+                "$ref": "#/$defs/radius"
+              },
+              {
+                "$ref": "#/$defs/degree"
+              }
+            ],
+            "items": false
+          }
+        }
+      },
+      "required": [
+        "pad",
+        "toes"
+      ],
+      "additionalProperties": false
+    },
+    "voices": {
+      "type": "object",
+      "properties": {
+        "loud": {
+          "const": [
+            "huff1",
+            "huff2",
+            "huff3"
+          ]
+        },
+        "soft": {
+          "const": [
+            "hufflow1",
+            "hufflow2"
+          ]
+        },
+        "happy": {
+          "const": "purr"
+        },
+        "sleep": {
+          "const": "dogsleep"
+        },
+        "again": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 5
+        }
+      },
+      "required": [
+        "loud",
+        "soft",
+        "happy",
+        "sleep",
+        "again"
+      ],
+      "additionalProperties": false
+    },
+    "torsoStripe": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "prefixItems": [
+        {
+          "type": "number",
+          "minimum": -0.25,
+          "maximum": 1.25
+        },
+        {
+          "type": "number",
+          "minimum": -0.25,
+          "maximum": 0.25
+        },
+        {
+          "$ref": "#/$defs/angle"
+        },
+        {
+          "$ref": "#/$defs/angle"
+        },
+        {
+          "$ref": "#/$defs/radius"
+        }
+      ],
+      "items": false
+    },
+    "canineCoatName": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^(?![\\u0020\\u00a0\\u1680\\u2000-\\u200a\\u202f\\u205f\\u3000])(?!.*[\\u0020\\u00a0\\u1680\\u2000-\\u200a\\u202f\\u205f\\u3000]$)[^\\u0000-\\u001f\\u007f-\\u009f\\u2028\\u2029<>\"']+(?![\\s\\S])",
+      "description": "Use a short English display name. Swift checks the character set, byte and grapheme limits, surrounding spaces and control characters."
+    },
+    "nativeColors-black": {
+      "type": "object",
+      "properties": {
+        "eye": {
+          "$ref": "#/$defs/color"
+        },
+        "fur": {
+          "$ref": "#/$defs/color"
+        },
+        "lid": {
+          "$ref": "#/$defs/color"
+        },
+        "mouth": {
+          "$ref": "#/$defs/color"
+        },
+        "rim": {
+          "$ref": "#/$defs/color"
+        },
+        "tabby": {
+          "$ref": "#/$defs/color"
+        }
+      },
+      "required": [
+        "eye",
+        "fur",
+        "lid",
+        "mouth",
+        "rim",
+        "tabby"
+      ],
+      "additionalProperties": false
+    },
+    "nativeColors-orange": {
+      "type": "object",
+      "properties": {
+        "eye": {
+          "$ref": "#/$defs/color"
+        },
+        "fur": {
+          "$ref": "#/$defs/color"
+        },
+        "lid": {
+          "$ref": "#/$defs/color"
+        },
+        "mouth": {
+          "$ref": "#/$defs/color"
+        },
+        "pupil": {
+          "$ref": "#/$defs/color"
+        },
+        "rim": {
+          "$ref": "#/$defs/color"
+        },
+        "tabby": {
+          "$ref": "#/$defs/color"
+        }
+      },
+      "required": [
+        "eye",
+        "fur",
+        "lid",
+        "mouth",
+        "pupil",
+        "rim",
+        "tabby"
+      ],
+      "additionalProperties": false
+    },
+    "nativeColors-cat-white": {
+      "type": "object",
+      "properties": {
+        "eye": {
+          "$ref": "#/$defs/color"
+        },
+        "fur": {
+          "$ref": "#/$defs/color"
+        },
+        "lid": {
+          "$ref": "#/$defs/color"
+        },
+        "mouth": {
+          "$ref": "#/$defs/color"
+        },
+        "outline": {
+          "$ref": "#/$defs/color"
+        },
+        "pupil": {
+          "$ref": "#/$defs/color"
+        },
+        "rim": {
+          "$ref": "#/$defs/color"
+        },
+        "tabby": {
+          "$ref": "#/$defs/color"
+        }
+      },
+      "required": [
+        "eye",
+        "fur",
+        "lid",
+        "mouth",
+        "outline",
+        "pupil",
+        "rim",
+        "tabby"
+      ],
+      "additionalProperties": false
+    },
+    "nativeColors-crab": {
+      "type": "object",
+      "properties": {
+        "dark": {
+          "$ref": "#/$defs/color"
+        },
+        "eye": {
+          "$ref": "#/$defs/color"
+        },
+        "fur": {
+          "$ref": "#/$defs/color"
+        },
+        "lid": {
+          "$ref": "#/$defs/color"
+        },
+        "light": {
+          "$ref": "#/$defs/color"
+        },
+        "mouth": {
+          "$ref": "#/$defs/color"
+        },
+        "pupil": {
+          "$ref": "#/$defs/color"
+        },
+        "rim": {
+          "$ref": "#/$defs/color"
+        }
+      },
+      "required": [
+        "dark",
+        "eye",
+        "fur",
+        "lid",
+        "light",
+        "mouth",
+        "pupil",
+        "rim"
+      ],
+      "additionalProperties": false
+    },
+    "nativeColors-dachshund": {
+      "type": "object",
+      "properties": {
+        "ear": {
+          "$ref": "#/$defs/color"
+        },
+        "eye": {
+          "$ref": "#/$defs/color"
+        },
+        "fur": {
+          "$ref": "#/$defs/color"
+        },
+        "lid": {
+          "$ref": "#/$defs/color"
+        },
+        "mouth": {
+          "$ref": "#/$defs/color"
+        },
+        "nose": {
+          "$ref": "#/$defs/color"
+        },
+        "pupil": {
+          "$ref": "#/$defs/color"
+        },
+        "rim": {
+          "$ref": "#/$defs/color"
+        },
+        "tan": {
+          "$ref": "#/$defs/color"
+        },
+        "tongue": {
+          "$ref": "#/$defs/color"
+        }
+      },
+      "required": [
+        "ear",
+        "eye",
+        "fur",
+        "lid",
+        "mouth",
+        "nose",
+        "pupil",
+        "rim",
+        "tan",
+        "tongue"
+      ],
+      "additionalProperties": false
+    },
+    "nativeColors-dog-white": {
+      "type": "object",
+      "properties": {
+        "ear": {
+          "$ref": "#/$defs/color"
+        },
+        "eye": {
+          "$ref": "#/$defs/color"
+        },
+        "fur": {
+          "$ref": "#/$defs/color"
+        },
+        "lid": {
+          "$ref": "#/$defs/color"
+        },
+        "mouth": {
+          "$ref": "#/$defs/color"
+        },
+        "nose": {
+          "$ref": "#/$defs/color"
+        },
+        "outline": {
+          "$ref": "#/$defs/color"
+        },
+        "pupil": {
+          "$ref": "#/$defs/color"
+        },
+        "rim": {
+          "$ref": "#/$defs/color"
+        },
+        "tan": {
+          "$ref": "#/$defs/color"
+        },
+        "tongue": {
+          "$ref": "#/$defs/color"
+        }
+      },
+      "required": [
+        "ear",
+        "eye",
+        "fur",
+        "lid",
+        "mouth",
+        "nose",
+        "outline",
+        "pupil",
+        "rim",
+        "tan",
+        "tongue"
+      ],
+      "additionalProperties": false
+    },
+    "nativeColors-fox": {
+      "type": "object",
+      "properties": {
+        "ear": {
+          "$ref": "#/$defs/color"
+        },
+        "eye": {
+          "$ref": "#/$defs/color"
+        },
+        "fur": {
+          "$ref": "#/$defs/color"
+        },
+        "lid": {
+          "$ref": "#/$defs/color"
+        },
+        "mouth": {
+          "$ref": "#/$defs/color"
+        },
+        "nose": {
+          "$ref": "#/$defs/color"
+        },
+        "pupil": {
+          "$ref": "#/$defs/color"
+        },
+        "rim": {
+          "$ref": "#/$defs/color"
+        },
+        "sock": {
+          "$ref": "#/$defs/color"
+        },
+        "tan": {
+          "$ref": "#/$defs/color"
+        },
+        "tongue": {
+          "$ref": "#/$defs/color"
+        }
+      },
+      "required": [
+        "ear",
+        "eye",
+        "fur",
+        "lid",
+        "mouth",
+        "nose",
+        "pupil",
+        "rim",
+        "sock",
+        "tan",
+        "tongue"
+      ],
+      "additionalProperties": false
+    },
+    "nativeColors-hamster": {
+      "type": "object",
+      "properties": {
+        "cream": {
+          "$ref": "#/$defs/color"
+        },
+        "eye": {
+          "$ref": "#/$defs/color"
+        },
+        "fur": {
+          "$ref": "#/$defs/color"
+        },
+        "lid": {
+          "$ref": "#/$defs/color"
+        },
+        "mouth": {
+          "$ref": "#/$defs/color"
+        },
+        "nose": {
+          "$ref": "#/$defs/color"
+        },
+        "pink": {
+          "$ref": "#/$defs/color"
+        },
+        "pupil": {
+          "$ref": "#/$defs/color"
+        },
+        "rim": {
+          "$ref": "#/$defs/color"
+        }
+      },
+      "required": [
+        "cream",
+        "eye",
+        "fur",
+        "lid",
+        "mouth",
+        "nose",
+        "pink",
+        "pupil",
+        "rim"
+      ],
+      "additionalProperties": false
+    },
+    "nativeColors-hamster-white": {
+      "type": "object",
+      "properties": {
+        "cream": {
+          "$ref": "#/$defs/color"
+        },
+        "eye": {
+          "$ref": "#/$defs/color"
+        },
+        "fur": {
+          "$ref": "#/$defs/color"
+        },
+        "lid": {
+          "$ref": "#/$defs/color"
+        },
+        "mouth": {
+          "$ref": "#/$defs/color"
+        },
+        "nose": {
+          "$ref": "#/$defs/color"
+        },
+        "outline": {
+          "$ref": "#/$defs/color"
+        },
+        "pink": {
+          "$ref": "#/$defs/color"
+        },
+        "pupil": {
+          "$ref": "#/$defs/color"
+        },
+        "rim": {
+          "$ref": "#/$defs/color"
+        }
+      },
+      "required": [
+        "cream",
+        "eye",
+        "fur",
+        "lid",
+        "mouth",
+        "nose",
+        "outline",
+        "pink",
+        "pupil",
+        "rim"
+      ],
+      "additionalProperties": false
+    },
+    "nativeColors-jumping": {
+      "type": "object",
+      "properties": {
+        "eye": {
+          "$ref": "#/$defs/color"
+        },
+        "fang": {
+          "$ref": "#/$defs/color"
+        },
+        "fur": {
+          "$ref": "#/$defs/color"
+        },
+        "lid": {
+          "$ref": "#/$defs/color"
+        },
+        "mark": {
+          "$ref": "#/$defs/color"
+        },
+        "mouth": {
+          "$ref": "#/$defs/color"
+        },
+        "pupil": {
+          "$ref": "#/$defs/color"
+        },
+        "rim": {
+          "$ref": "#/$defs/color"
+        }
+      },
+      "required": [
+        "eye",
+        "fang",
+        "fur",
+        "lid",
+        "mark",
+        "mouth",
+        "pupil",
+        "rim"
+      ],
+      "additionalProperties": false
+    },
+    "nativeColors-mainecoon": {
+      "type": "object",
+      "properties": {
+        "band": {
+          "$ref": "#/$defs/color"
+        },
+        "eye": {
+          "$ref": "#/$defs/color"
+        },
+        "fur": {
+          "$ref": "#/$defs/color"
+        },
+        "lid": {
+          "$ref": "#/$defs/color"
+        },
+        "light": {
+          "$ref": "#/$defs/color"
+        },
+        "mouth": {
+          "$ref": "#/$defs/color"
+        },
+        "nose": {
+          "$ref": "#/$defs/color"
+        },
+        "pupil": {
+          "$ref": "#/$defs/color"
+        },
+        "rim": {
+          "$ref": "#/$defs/color"
+        }
+      },
+      "required": [
+        "band",
+        "eye",
+        "fur",
+        "lid",
+        "light",
+        "mouth",
+        "nose",
+        "pupil",
+        "rim"
+      ],
+      "additionalProperties": false
+    },
+    "nativeColors-mainecoon-smoke": {
+      "type": "object",
+      "properties": {
+        "eye": {
+          "$ref": "#/$defs/color"
+        },
+        "fur": {
+          "$ref": "#/$defs/color"
+        },
+        "lid": {
+          "$ref": "#/$defs/color"
+        },
+        "light": {
+          "$ref": "#/$defs/color"
+        },
+        "mouth": {
+          "$ref": "#/$defs/color"
+        },
+        "nose": {
+          "$ref": "#/$defs/color"
+        },
+        "pupil": {
+          "$ref": "#/$defs/color"
+        },
+        "rim": {
+          "$ref": "#/$defs/color"
+        }
+      },
+      "required": [
+        "eye",
+        "fur",
+        "lid",
+        "light",
+        "mouth",
+        "nose",
+        "pupil",
+        "rim"
+      ],
+      "additionalProperties": false
+    },
+    "nativeColors-mainecoon-white": {
+      "type": "object",
+      "properties": {
+        "eye": {
+          "$ref": "#/$defs/color"
+        },
+        "fur": {
+          "$ref": "#/$defs/color"
+        },
+        "lid": {
+          "$ref": "#/$defs/color"
+        },
+        "light": {
+          "$ref": "#/$defs/color"
+        },
+        "mouth": {
+          "$ref": "#/$defs/color"
+        },
+        "nose": {
+          "$ref": "#/$defs/color"
+        },
+        "outline": {
+          "$ref": "#/$defs/color"
+        },
+        "pupil": {
+          "$ref": "#/$defs/color"
+        },
+        "rim": {
+          "$ref": "#/$defs/color"
+        }
+      },
+      "required": [
+        "eye",
+        "fur",
+        "lid",
+        "light",
+        "mouth",
+        "nose",
+        "outline",
+        "pupil",
+        "rim"
+      ],
+      "additionalProperties": false
+    },
+    "nativeColors-mouse": {
+      "type": "object",
+      "properties": {
+        "eye": {
+          "$ref": "#/$defs/color"
+        },
+        "fur": {
+          "$ref": "#/$defs/color"
+        },
+        "lid": {
+          "$ref": "#/$defs/color"
+        },
+        "light": {
+          "$ref": "#/$defs/color"
+        },
+        "mouth": {
+          "$ref": "#/$defs/color"
+        },
+        "nose": {
+          "$ref": "#/$defs/color"
+        },
+        "pink": {
+          "$ref": "#/$defs/color"
+        },
+        "pupil": {
+          "$ref": "#/$defs/color"
+        },
+        "rim": {
+          "$ref": "#/$defs/color"
+        },
+        "tail": {
+          "$ref": "#/$defs/color"
+        }
+      },
+      "required": [
+        "eye",
+        "fur",
+        "lid",
+        "light",
+        "mouth",
+        "nose",
+        "pink",
+        "pupil",
+        "rim",
+        "tail"
+      ],
+      "additionalProperties": false
+    },
+    "nativeColors-mouse-white": {
+      "type": "object",
+      "properties": {
+        "eye": {
+          "$ref": "#/$defs/color"
+        },
+        "fur": {
+          "$ref": "#/$defs/color"
+        },
+        "lid": {
+          "$ref": "#/$defs/color"
+        },
+        "light": {
+          "$ref": "#/$defs/color"
+        },
+        "mouth": {
+          "$ref": "#/$defs/color"
+        },
+        "nose": {
+          "$ref": "#/$defs/color"
+        },
+        "outline": {
+          "$ref": "#/$defs/color"
+        },
+        "pink": {
+          "$ref": "#/$defs/color"
+        },
+        "pupil": {
+          "$ref": "#/$defs/color"
+        },
+        "rim": {
+          "$ref": "#/$defs/color"
+        },
+        "tail": {
+          "$ref": "#/$defs/color"
+        }
+      },
+      "required": [
+        "eye",
+        "fur",
+        "lid",
+        "light",
+        "mouth",
+        "nose",
+        "outline",
+        "pink",
+        "pupil",
+        "rim",
+        "tail"
+      ],
+      "additionalProperties": false
+    },
+    "nativeColors-rabbit": {
+      "type": "object",
+      "properties": {
+        "eye": {
+          "$ref": "#/$defs/color"
+        },
+        "fur": {
+          "$ref": "#/$defs/color"
+        },
+        "lid": {
+          "$ref": "#/$defs/color"
+        },
+        "light": {
+          "$ref": "#/$defs/color"
+        },
+        "mouth": {
+          "$ref": "#/$defs/color"
+        },
+        "nose": {
+          "$ref": "#/$defs/color"
+        },
+        "pink": {
+          "$ref": "#/$defs/color"
+        },
+        "pupil": {
+          "$ref": "#/$defs/color"
+        },
+        "rim": {
+          "$ref": "#/$defs/color"
+        }
+      },
+      "required": [
+        "eye",
+        "fur",
+        "lid",
+        "light",
+        "mouth",
+        "nose",
+        "pink",
+        "pupil",
+        "rim"
+      ],
+      "additionalProperties": false
+    },
+    "nativeColors-rabbit-white": {
+      "type": "object",
+      "properties": {
+        "eye": {
+          "$ref": "#/$defs/color"
+        },
+        "fur": {
+          "$ref": "#/$defs/color"
+        },
+        "lid": {
+          "$ref": "#/$defs/color"
+        },
+        "light": {
+          "$ref": "#/$defs/color"
+        },
+        "mouth": {
+          "$ref": "#/$defs/color"
+        },
+        "nose": {
+          "$ref": "#/$defs/color"
+        },
+        "outline": {
+          "$ref": "#/$defs/color"
+        },
+        "pink": {
+          "$ref": "#/$defs/color"
+        },
+        "pupil": {
+          "$ref": "#/$defs/color"
+        },
+        "rim": {
+          "$ref": "#/$defs/color"
+        }
+      },
+      "required": [
+        "eye",
+        "fur",
+        "lid",
+        "light",
+        "mouth",
+        "nose",
+        "outline",
+        "pink",
+        "pupil",
+        "rim"
+      ],
+      "additionalProperties": false
+    },
+    "nativeColors-redpanda": {
+      "type": "object",
+      "properties": {
+        "dark": {
+          "$ref": "#/$defs/color"
+        },
+        "eye": {
+          "$ref": "#/$defs/color"
+        },
+        "fur": {
+          "$ref": "#/$defs/color"
+        },
+        "lid": {
+          "$ref": "#/$defs/color"
+        },
+        "light": {
+          "$ref": "#/$defs/color"
+        },
+        "mouth": {
+          "$ref": "#/$defs/color"
+        },
+        "pupil": {
+          "$ref": "#/$defs/color"
+        },
+        "rim": {
+          "$ref": "#/$defs/color"
+        },
+        "ring": {
+          "$ref": "#/$defs/color"
+        }
+      },
+      "required": [
+        "dark",
+        "eye",
+        "fur",
+        "lid",
+        "light",
+        "mouth",
+        "pupil",
+        "rim",
+        "ring"
+      ],
+      "additionalProperties": false
+    },
+    "nativeColors-siamese": {
+      "type": "object",
+      "properties": {
+        "eye": {
+          "$ref": "#/$defs/color"
+        },
+        "fur": {
+          "$ref": "#/$defs/color"
+        },
+        "lid": {
+          "$ref": "#/$defs/color"
+        },
+        "mouth": {
+          "$ref": "#/$defs/color"
+        },
+        "point": {
+          "$ref": "#/$defs/color"
+        },
+        "pupil": {
+          "$ref": "#/$defs/color"
+        },
+        "rim": {
+          "$ref": "#/$defs/color"
+        }
+      },
+      "required": [
+        "eye",
+        "fur",
+        "lid",
+        "mouth",
+        "point",
+        "pupil",
+        "rim"
+      ],
+      "additionalProperties": false
+    },
+    "nativeColors-tarantula": {
+      "type": "object",
+      "properties": {
+        "eye": {
+          "$ref": "#/$defs/color"
+        },
+        "fur": {
+          "$ref": "#/$defs/color"
+        },
+        "knee": {
+          "$ref": "#/$defs/color"
+        },
+        "lid": {
+          "$ref": "#/$defs/color"
+        },
+        "mouth": {
+          "$ref": "#/$defs/color"
+        },
+        "pupil": {
+          "$ref": "#/$defs/color"
+        },
+        "rim": {
+          "$ref": "#/$defs/color"
+        },
+        "toe": {
+          "$ref": "#/$defs/color"
+        }
+      },
+      "required": [
+        "eye",
+        "fur",
+        "knee",
+        "lid",
+        "mouth",
+        "pupil",
+        "rim",
+        "toe"
+      ],
+      "additionalProperties": false
+    },
+    "nativeColors-tarantula-blue": {
+      "type": "object",
+      "properties": {
+        "eye": {
+          "$ref": "#/$defs/color"
+        },
+        "fur": {
+          "$ref": "#/$defs/color"
+        },
+        "lid": {
+          "$ref": "#/$defs/color"
+        },
+        "mouth": {
+          "$ref": "#/$defs/color"
+        },
+        "pupil": {
+          "$ref": "#/$defs/color"
+        },
+        "rim": {
+          "$ref": "#/$defs/color"
+        },
+        "top": {
+          "$ref": "#/$defs/color"
+        }
+      },
+      "required": [
+        "eye",
+        "fur",
+        "lid",
+        "mouth",
+        "pupil",
+        "rim",
+        "top"
+      ],
+      "additionalProperties": false
+    },
+    "nativeColors-tarantula-gold": {
+      "type": "object",
+      "properties": {
+        "eye": {
+          "$ref": "#/$defs/color"
+        },
+        "fur": {
+          "$ref": "#/$defs/color"
+        },
+        "knee": {
+          "$ref": "#/$defs/color"
+        },
+        "lid": {
+          "$ref": "#/$defs/color"
+        },
+        "mouth": {
+          "$ref": "#/$defs/color"
+        },
+        "pupil": {
+          "$ref": "#/$defs/color"
+        },
+        "rim": {
+          "$ref": "#/$defs/color"
+        }
+      },
+      "required": [
+        "eye",
+        "fur",
+        "knee",
+        "lid",
+        "mouth",
+        "pupil",
+        "rim"
+      ],
+      "additionalProperties": false
+    },
+    "nativeColors-tarantula-pink": {
+      "type": "object",
+      "properties": {
+        "eye": {
+          "$ref": "#/$defs/color"
+        },
+        "fur": {
+          "$ref": "#/$defs/color"
+        },
+        "lid": {
+          "$ref": "#/$defs/color"
+        },
+        "mouth": {
+          "$ref": "#/$defs/color"
+        },
+        "pupil": {
+          "$ref": "#/$defs/color"
+        },
+        "rim": {
+          "$ref": "#/$defs/color"
+        },
+        "toe": {
+          "$ref": "#/$defs/color"
+        }
+      },
+      "required": [
+        "eye",
+        "fur",
+        "lid",
+        "mouth",
+        "pupil",
+        "rim",
+        "toe"
+      ],
+      "additionalProperties": false
+    },
+    "nativeColors-tarantula-green": {
+      "type": "object",
+      "properties": {
+        "eye": {
+          "$ref": "#/$defs/color"
+        },
+        "fur": {
+          "$ref": "#/$defs/color"
+        },
+        "lid": {
+          "$ref": "#/$defs/color"
+        },
+        "mouth": {
+          "$ref": "#/$defs/color"
+        },
+        "pupil": {
+          "$ref": "#/$defs/color"
+        },
+        "rim": {
+          "$ref": "#/$defs/color"
+        },
+        "toe": {
+          "$ref": "#/$defs/color"
+        },
+        "top": {
+          "$ref": "#/$defs/color"
+        }
+      },
+      "required": [
+        "eye",
+        "fur",
+        "lid",
+        "mouth",
+        "pupil",
+        "rim",
+        "toe",
+        "top"
+      ],
+      "additionalProperties": false
+    },
+    "nativeColors-widow": {
+      "type": "object",
+      "properties": {
+        "eye": {
+          "$ref": "#/$defs/color"
+        },
+        "fur": {
+          "$ref": "#/$defs/color"
+        },
+        "lid": {
+          "$ref": "#/$defs/color"
+        },
+        "mark": {
+          "$ref": "#/$defs/color"
+        },
+        "mouth": {
+          "$ref": "#/$defs/color"
+        },
+        "pupil": {
+          "$ref": "#/$defs/color"
+        },
+        "rim": {
+          "$ref": "#/$defs/color"
+        }
+      },
+      "required": [
+        "eye",
+        "fur",
+        "lid",
+        "mark",
+        "mouth",
+        "pupil",
+        "rim"
+      ],
+      "additionalProperties": false
+    },
+    "nativeColors-widow-red": {
+      "type": "object",
+      "properties": {
+        "eye": {
+          "$ref": "#/$defs/color"
+        },
+        "fur": {
+          "$ref": "#/$defs/color"
+        },
+        "lid": {
+          "$ref": "#/$defs/color"
+        },
+        "mark": {
+          "$ref": "#/$defs/color"
+        },
+        "mouth": {
+          "$ref": "#/$defs/color"
+        },
+        "pupil": {
+          "$ref": "#/$defs/color"
+        },
+        "rim": {
+          "$ref": "#/$defs/color"
+        },
+        "top": {
+          "$ref": "#/$defs/color"
+        }
+      },
+      "required": [
+        "eye",
+        "fur",
+        "lid",
+        "mark",
+        "mouth",
+        "pupil",
+        "rim",
+        "top"
+      ],
+      "additionalProperties": false
+    },
+    "nativeColors-widow-white": {
+      "type": "object",
+      "properties": {
+        "eye": {
+          "$ref": "#/$defs/color"
+        },
+        "fur": {
+          "$ref": "#/$defs/color"
+        },
+        "lid": {
+          "$ref": "#/$defs/color"
+        },
+        "mark": {
+          "$ref": "#/$defs/color"
+        },
+        "mouth": {
+          "$ref": "#/$defs/color"
+        },
+        "outline": {
+          "$ref": "#/$defs/color"
+        },
+        "pupil": {
+          "$ref": "#/$defs/color"
+        },
+        "rim": {
+          "$ref": "#/$defs/color"
+        },
+        "top": {
+          "$ref": "#/$defs/color"
+        }
+      },
+      "required": [
+        "eye",
+        "fur",
+        "lid",
+        "mark",
+        "mouth",
+        "outline",
+        "pupil",
+        "rim",
+        "top"
+      ],
+      "additionalProperties": false
+    },
+    "studioCoat": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "$ref": "#/$defs/name"
+        },
+        "fur": {
+          "$ref": "#/$defs/color"
+        },
+        "rim": {
+          "$ref": "#/$defs/color"
+        },
+        "eye": {
+          "$ref": "#/$defs/color"
+        },
+        "pupil": {
+          "$ref": "#/$defs/color"
+        },
+        "lid": {
+          "$ref": "#/$defs/color"
+        },
+        "mouth": {
+          "$ref": "#/$defs/color"
+        },
+        "band": {
+          "$ref": "#/$defs/color"
+        },
+        "light": {
+          "$ref": "#/$defs/color"
+        },
+        "nose": {
+          "$ref": "#/$defs/color"
+        },
+        "spin": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "items": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 255
+            }
+          }
+        },
+        "outline": {
+          "$ref": "#/$defs/color"
+        },
+        "accent": {
+          "$ref": "#/$defs/color"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "fur",
+        "rim",
+        "eye",
+        "pupil",
+        "lid",
+        "mouth",
+        "band",
+        "light",
+        "nose",
+        "spin",
+        "accent"
+      ],
+      "additionalProperties": false
+    },
+    "studioShape": {
+      "type": "object",
+      "properties": {
+        "earX": {
+          "type": "number",
+          "minimum": 10,
+          "maximum": 24
+        },
+        "earY": {
+          "type": "number",
+          "minimum": 4,
+          "maximum": 18
+        },
+        "earZ": {
+          "type": "number",
+          "minimum": -9,
+          "maximum": 6
+        },
+        "earAspect": {
+          "type": "number",
+          "minimum": 0.6,
+          "maximum": 1.9
+        },
+        "earDepth": {
+          "type": "number",
+          "minimum": 2,
+          "maximum": 8
+        },
+        "ruff": {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 1.5
+        },
+        "noseWidth": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 6
+        },
+        "noseHeight": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 6
+        },
+        "noseZ": {
+          "type": "number",
+          "minimum": 16,
+          "maximum": 29
+        },
+        "muzzleWidth": {
+          "type": "number",
+          "minimum": 2,
+          "maximum": 9
+        },
+        "bodyStretch": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1.5
+        },
+        "tailLift": {
+          "type": "number",
+          "minimum": 0.45,
+          "maximum": 1.6
+        },
+        "tailBias": {
+          "type": "number",
+          "minimum": -45,
+          "maximum": 45
+        },
+        "tailCurl": {
+          "type": "number",
+          "minimum": 0.4,
+          "maximum": 2.3
+        },
+        "ringWidth": {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 4
+        },
+        "earPatch": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "eyeTilt": {
+          "type": "number",
+          "minimum": -0.32,
+          "maximum": 0.32
+        },
+        "eyeHeight": {
+          "type": "number",
+          "minimum": 0.65,
+          "maximum": 1.2
+        },
+        "earLining": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "whiskerSpots": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "noseEdge": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1.6
+        },
+        "earForm": {
+          "const": "pinna"
+        },
+        "muzzleForm": {
+          "const": "broad"
+        },
+        "ringForm": {
+          "const": "natural"
+        }
+      },
+      "required": [
+        "earX",
+        "earY",
+        "earZ",
+        "earAspect",
+        "earDepth",
+        "ruff",
+        "noseWidth",
+        "noseHeight",
+        "noseZ",
+        "muzzleWidth",
+        "bodyStretch",
+        "tailLift",
+        "tailCurl",
+        "tailBias",
+        "ringWidth",
+        "earPatch"
+      ],
+      "additionalProperties": false
+    },
+    "studioPattern": {
+      "type": "object",
+      "properties": {
+        "zone": {
+          "type": "string",
+          "enum": [
+            "head",
+            "body",
+            "front",
+            "back",
+            "tail"
+          ]
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "spot",
+            "rosette",
+            "stripe",
+            "patch"
+          ]
+        },
+        "side": {
+          "type": "string",
+          "enum": [
+            "both",
+            "left",
+            "right",
+            "center"
+          ]
+        },
+        "u": {
+          "type": "number"
+        },
+        "v": {
+          "$ref": "#/$defs/angle"
+        },
+        "rx": {
+          "type": "number",
+          "minimum": 0.2,
+          "maximum": 14
+        },
+        "ry": {
+          "type": "number",
+          "minimum": 0.2,
+          "maximum": 14
+        },
+        "angle": {
+          "type": "number",
+          "minimum": -6.3,
+          "maximum": 6.3
+        },
+        "gap": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 3
+        },
+        "width": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 6
+        },
+        "ink": {
+          "type": "string",
+          "enum": [
+            "band",
+            "light",
+            "rim",
+            "accent"
+          ]
+        },
+        "rosetteEdge": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "zone",
+        "kind",
+        "side",
+        "u",
+        "v",
+        "rx",
+        "ry",
+        "angle",
+        "gap",
+        "width",
+        "ink"
+      ],
+      "additionalProperties": false,
+      "if": {
+        "properties": {
+          "zone": {
+            "const": "head"
+          }
+        },
+        "required": [
+          "zone"
+        ]
+      },
+      "then": {
+        "properties": {
+          "u": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 3.141592653589793
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "u": {
+            "type": "number",
+            "minimum": -0.2,
+            "maximum": 1.2
+          }
+        }
+      }
+    },
+    "joint": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "parent": {
+          "$ref": "#/$defs/id"
+        },
+        "part": {
+          "enum": [
+            "body",
+            "head",
+            "fl",
+            "fr",
+            "bl",
+            "br",
+            "tail",
+            "left",
+            "right"
+          ]
+        },
+        "ink": {
+          "enum": [
+            "fur",
+            "light",
+            "rim",
+            "accent",
+            "band",
+            "eye",
+            "lid",
+            "pupil",
+            "mouth",
+            "nose"
+          ]
+        },
+        "join": {
+          "type": "boolean"
+        },
+        "offset": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": -65,
+            "maximum": 65
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "r": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 1.1,
+            "maximum": 36
+          },
+          "minItems": 3,
+          "maxItems": 3
+        }
+      },
+      "required": [
+        "id",
+        "parent",
+        "part",
+        "ink",
+        "join",
+        "offset",
+        "r"
+      ],
+      "additionalProperties": false
+    },
+    "jointCoat": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "$ref": "#/$defs/name"
+        },
+        "fur": {
+          "$ref": "#/$defs/color"
+        },
+        "light": {
+          "$ref": "#/$defs/color"
+        },
+        "rim": {
+          "$ref": "#/$defs/color"
+        },
+        "accent": {
+          "$ref": "#/$defs/color"
+        },
+        "band": {
+          "$ref": "#/$defs/color"
+        },
+        "eye": {
+          "$ref": "#/$defs/color"
+        },
+        "lid": {
+          "$ref": "#/$defs/color"
+        },
+        "pupil": {
+          "$ref": "#/$defs/color"
+        },
+        "mouth": {
+          "$ref": "#/$defs/color"
+        },
+        "nose": {
+          "$ref": "#/$defs/color"
+        },
+        "outline": {
+          "$ref": "#/$defs/color"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "fur",
+        "light",
+        "rim",
+        "accent",
+        "band",
+        "eye",
+        "lid",
+        "pupil",
+        "mouth",
+        "nose"
+      ],
+      "additionalProperties": false
+    },
+    "jointTrack": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "clip": {
+              "enum": [
+                "idle",
+                "walk",
+                "run",
+                "sit",
+                "sleep",
+                "loading",
+                "lieDown",
+                "wake",
+                "pawLeft",
+                "pawRight",
+                "pawBoth",
+                "stretch",
+                "purr360",
+                "spinFall",
+                "roll",
+                "meow"
+              ]
+            },
+            "bone": {
+              "$ref": "#/$defs/id"
+            },
+            "axis": {
+              "enum": [
+                "pitch",
+                "yaw",
+                "roll"
+              ]
+            },
+            "values": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "minimum": -65,
+                "maximum": 65
+              },
+              "minItems": 2,
+              "maxItems": 17
+            }
+          },
+          "required": [
+            "clip",
+            "bone",
+            "axis",
+            "values"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "clip": {
+              "enum": [
+                "idle",
+                "walk",
+                "run",
+                "sit",
+                "sleep",
+                "loading",
+                "lieDown",
+                "wake",
+                "pawLeft",
+                "pawRight",
+                "pawBoth",
+                "stretch",
+                "purr360",
+                "spinFall",
+                "roll",
+                "meow"
+              ]
+            },
+            "bone": {
+              "$ref": "#/$defs/id"
+            },
+            "axis": {
+              "enum": [
+                "x",
+                "y",
+                "z"
+              ]
+            },
+            "values": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "minimum": -22,
+                "maximum": 22
+              },
+              "minItems": 2,
+              "maxItems": 17
+            }
+          },
+          "required": [
+            "clip",
+            "bone",
+            "axis",
+            "values"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "longhairShape": {
+      "type": "object",
+      "properties": {
+        "cheeks": {
+          "type": "number",
+          "minimum": 0.9,
+          "maximum": 1.14
+        },
+        "ruff": {
+          "type": "number",
+          "minimum": 0.86,
+          "maximum": 1.18
+        },
+        "plume": {
+          "type": "number",
+          "minimum": 0.85,
+          "maximum": 1.24
+        },
+        "earHeight": {
+          "type": "number",
+          "minimum": 0.8,
+          "maximum": 1.08
+        },
+        "blaze": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1.3
+        },
+        "socks": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "tailDrop": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 28
+        }
+      },
+      "required": [
+        "cheeks",
+        "ruff",
+        "plume",
+        "earHeight",
+        "blaze",
+        "socks",
+        "tailDrop"
+      ],
+      "additionalProperties": false
+    },
+    "longhairCoat": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "$ref": "#/$defs/name"
+        },
+        "fur": {
+          "$ref": "#/$defs/color"
+        },
+        "rim": {
+          "$ref": "#/$defs/color"
+        },
+        "eye": {
+          "$ref": "#/$defs/color"
+        },
+        "lid": {
+          "$ref": "#/$defs/color"
+        },
+        "pupil": {
+          "$ref": "#/$defs/color"
+        },
+        "light": {
+          "$ref": "#/$defs/color"
+        },
+        "nose": {
+          "$ref": "#/$defs/color"
+        },
+        "mouth": {
+          "$ref": "#/$defs/color"
+        },
+        "outline": {
+          "$ref": "#/$defs/color"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "fur",
+        "rim",
+        "eye",
+        "lid",
+        "pupil",
+        "light",
+        "nose",
+        "mouth",
+        "outline"
+      ],
+      "additionalProperties": false
+    },
+    "portableLabel": {
+      "type": "string",
+      "pattern": "^[a-zA-Z][a-zA-Z0-9_-]{0,39}$"
+    },
+    "portablePair": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "type": "number",
+        "minimum": -120,
+        "maximum": 120
+      }
+    },
+    "portableTriple": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "number",
+        "minimum": -120,
+        "maximum": 120
+      }
+    },
+    "portableRGB": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 255
+      }
+    },
+    "portableDriver": {
+      "type": "object",
+      "properties": {
+        "source": {
+          "$ref": "#/$defs/portableChannel"
+        },
+        "axis": {
+          "enum": [
+            "x",
+            "y",
+            "z",
+            "rx",
+            "ry",
+            "rz"
+          ]
+        },
+        "gain": {
+          "type": "number",
+          "minimum": -32,
+          "maximum": 32
+        }
+      },
+      "required": [
+        "source",
+        "axis",
+        "gain"
+      ],
+      "additionalProperties": false
+    },
+    "portableJoint": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "parent": {
+          "$ref": "#/$defs/id"
+        },
+        "offset": {
+          "$ref": "#/$defs/portableTriple"
+        },
+        "rotation": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "number",
+            "minimum": -6.284,
+            "maximum": 6.284
+          }
+        },
+        "drivers": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 8,
+          "items": {
+            "$ref": "#/$defs/portableDriver"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "parent",
+        "offset",
+        "rotation",
+        "drivers"
+      ],
+      "additionalProperties": false
+    },
+    "portableSkeleton": {
+      "type": "object",
+      "properties": {
+        "rear": {
+          "$ref": "#/$defs/portablePair"
+        },
+        "breast": {
+          "$ref": "#/$defs/portablePair"
+        },
+        "head": {
+          "$ref": "#/$defs/portablePair"
+        },
+        "home": {
+          "type": "object",
+          "properties": {
+            "legFL": {
+              "$ref": "#/$defs/portablePair"
+            },
+            "legFR": {
+              "$ref": "#/$defs/portablePair"
+            },
+            "legBL": {
+              "$ref": "#/$defs/portablePair"
+            },
+            "legBR": {
+              "$ref": "#/$defs/portablePair"
+            }
+          },
+          "required": [
+            "legFL",
+            "legFR",
+            "legBL",
+            "legBR"
+          ],
+          "additionalProperties": false
+        },
+        "joints": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 48,
+          "items": {
+            "$ref": "#/$defs/portableJoint"
+          }
+        }
+      },
+      "required": [
+        "rear",
+        "breast",
+        "head",
+        "home",
+        "joints"
+      ],
+      "additionalProperties": false
+    },
+    "portableScalar": {
+      "description": "Literal, declared channel or bounded operator. The SDK validates the operator, arity, depth and dependencies in its context.",
+      "oneOf": [
+        {
+          "type": "number",
+          "minimum": -512,
+          "maximum": 512
+        },
+        {
+          "type": "string"
+        },
+        {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 4,
+          "prefixItems": [
+            {
+              "type": "string",
+              "not": {
+                "const": "plugin"
+              }
+            }
+          ],
+          "items": {
+            "$ref": "#/$defs/portableScalar"
+          }
+        }
+      ]
+    },
+    "portablePoint": {
+      "oneOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 5,
+          "prefixItems": [
+            {
+              "enum": [
+                "root",
+                "trunk",
+                "skull",
+                "joint",
+                "shift",
+                "mix",
+                "bez"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "portableTripleExpression": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "$ref": "#/$defs/portableScalar"
+      }
+    },
+    "portableNode": {
+      "oneOf": [
+        {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "prefixItems": [
+            {
+              "$ref": "#/$defs/portablePoint"
+            },
+            {
+              "$ref": "#/$defs/portableScalar"
+            }
+          ],
+          "items": false
+        },
+        {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "prefixItems": [
+            {
+              "$ref": "#/$defs/portablePoint"
+            },
+            {
+              "$ref": "#/$defs/portableTripleExpression"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "items": false
+        }
+      ]
+    },
+    "portablePatch": {
+      "type": "object",
+      "properties": {
+        "frame": {
+          "type": "string"
+        },
+        "center": {
+          "$ref": "#/$defs/portableTripleExpression"
+        },
+        "radii": {
+          "$ref": "#/$defs/portableTripleExpression"
+        },
+        "axis": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "number",
+            "minimum": -4,
+            "maximum": 4
+          }
+        },
+        "cut": {
+          "type": "number",
+          "minimum": -0.98,
+          "maximum": 0.99
+        },
+        "fade": {
+          "type": "number",
+          "minimum": 0.001,
+          "maximum": 0.5
+        },
+        "color": {
+          "$ref": "#/$defs/portableLabel"
+        }
+      },
+      "required": [
+        "frame",
+        "center",
+        "radii",
+        "axis",
+        "cut",
+        "fade",
+        "color"
+      ],
+      "additionalProperties": false
+    },
+    "portablePart": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/portableLabel"
+            },
+            "parent": {
+              "$ref": "#/$defs/portableLabel"
+            },
+            "at": {
+              "$ref": "#/$defs/portablePoint"
+            },
+            "front": {
+              "type": "number",
+              "minimum": -100,
+              "maximum": 100
+            },
+            "bias": {
+              "type": "number",
+              "minimum": -100,
+              "maximum": 100
+            },
+            "over": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "layer": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 8
+            },
+            "color": {
+              "$ref": "#/$defs/portableLabel"
+            },
+            "grow": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 8
+            },
+            "nodes": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 20,
+              "items": {
+                "$ref": "#/$defs/portableNode"
+              }
+            },
+            "patches": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 10,
+              "items": {
+                "$ref": "#/$defs/portablePatch"
+              }
+            }
+          },
+          "required": [
+            "id",
+            "layer",
+            "color",
+            "nodes"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/portableLabel"
+            },
+            "parent": {
+              "$ref": "#/$defs/portableLabel"
+            },
+            "at": {
+              "$ref": "#/$defs/portablePoint"
+            },
+            "front": {
+              "type": "number",
+              "minimum": -100,
+              "maximum": 100
+            },
+            "bias": {
+              "type": "number",
+              "minimum": -100,
+              "maximum": 100
+            },
+            "over": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "draw": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 8,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "enum": [
+                      "disc",
+                      "curve",
+                      "helix"
+                    ]
+                  },
+                  "color": {
+                    "$ref": "#/$defs/portableLabel"
+                  },
+                  "when": {
+                    "$ref": "#/$defs/portableScalar"
+                  }
+                },
+                "required": [
+                  "type",
+                  "color"
+                ]
+              }
+            }
+          },
+          "required": [
+            "id",
+            "parent",
+            "at",
+            "draw"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "portableGeometry": {
+      "type": "object",
+      "properties": {
+        "params": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/portableLabel"
+          },
+          "additionalProperties": {
+            "type": "number",
+            "minimum": -512,
+            "maximum": 512
+          },
+          "maxProperties": 48
+        },
+        "vars": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 96,
+          "items": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "prefixItems": [
+              {
+                "$ref": "#/$defs/portableLabel"
+              },
+              {
+                "$ref": "#/$defs/portableScalar"
+              }
+            ],
+            "items": false
+          }
+        },
+        "points": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 96,
+          "items": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "prefixItems": [
+              {
+                "$ref": "#/$defs/portableLabel"
+              },
+              {
+                "$ref": "#/$defs/portablePoint"
+              }
+            ],
+            "items": false
+          }
+        },
+        "parts": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 64,
+          "items": {
+            "$ref": "#/$defs/portablePart"
+          }
+        }
+      },
+      "required": [
+        "params",
+        "vars",
+        "points",
+        "parts"
+      ],
+      "additionalProperties": false
+    },
+    "portablePose": {
+      "type": "object",
+      "properties": {
+        "x": {
+          "$ref": "#/$defs/portableScalar"
+        },
+        "y": {
+          "$ref": "#/$defs/portableScalar"
+        },
+        "z": {
+          "$ref": "#/$defs/portableScalar"
+        },
+        "tilt": {
+          "$ref": "#/$defs/portableScalar"
+        },
+        "roll": {
+          "$ref": "#/$defs/portableScalar"
+        },
+        "hx": {
+          "$ref": "#/$defs/portableScalar"
+        },
+        "hy": {
+          "$ref": "#/$defs/portableScalar"
+        },
+        "hz": {
+          "$ref": "#/$defs/portableScalar"
+        },
+        "yaw": {
+          "$ref": "#/$defs/portableScalar"
+        },
+        "pitch": {
+          "$ref": "#/$defs/portableScalar"
+        },
+        "hroll": {
+          "$ref": "#/$defs/portableScalar"
+        },
+        "wl": {
+          "$ref": "#/$defs/portableScalar"
+        },
+        "wr": {
+          "$ref": "#/$defs/portableScalar"
+        },
+        "tail": {
+          "$ref": "#/$defs/portableScalar"
+        },
+        "wag": {
+          "$ref": "#/$defs/portableScalar"
+        },
+        "legs": {
+          "$ref": "#/$defs/portableScalar"
+        },
+        "wave": {
+          "$ref": "#/$defs/portableScalar"
+        },
+        "open": {
+          "$ref": "#/$defs/portableScalar"
+        },
+        "fold": {
+          "$ref": "#/$defs/portableScalar"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "portableGroup": {
+      "enum": [
+        "root",
+        "pelvis",
+        "chest",
+        "head",
+        "earL",
+        "earR",
+        "tail",
+        "eyes",
+        "mouth",
+        "spinner",
+        "shadow",
+        "fx",
+        "legFL",
+        "legFR",
+        "legBL",
+        "legBR"
+      ]
+    },
+    "portableChannels": {
+      "type": "object",
+      "propertyNames": {
+        "$ref": "#/$defs/portableChannel"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/portableScalar"
+      },
+      "maxProperties": 70
+    },
+    "portableGait": {
+      "type": "object",
+      "properties": {
+        "speed": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 200
+        },
+        "frequency": {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 8
+        },
+        "duty": {
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 0.95
+        },
+        "lift": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 60
+        },
+        "phases": {
+          "type": "object",
+          "properties": {
+            "legFL": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "legFR": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "legBL": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "legBR": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          },
+          "required": [
+            "legFL",
+            "legFR",
+            "legBL",
+            "legBR"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "speed",
+        "frequency",
+        "duty",
+        "lift",
+        "phases"
+      ],
+      "additionalProperties": false
+    },
+    "portableKeyframe": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 3,
+      "prefixItems": [
+        {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        {
+          "$ref": "#/$defs/portablePose"
+        },
+        {
+          "const": "hit"
+        }
+      ],
+      "items": false
+    },
+    "portableClip": {
+      "type": "object",
+      "properties": {
+        "keys": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 24,
+          "items": {
+            "$ref": "#/$defs/portableKeyframe"
+          }
+        },
+        "pose": {
+          "$ref": "#/$defs/portablePose"
+        },
+        "inherit": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 16,
+          "items": {
+            "$ref": "#/$defs/portableGroup"
+          },
+          "uniqueItems": true
+        },
+        "lag": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/portableGroup"
+          },
+          "additionalProperties": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 0.3
+          },
+          "maxProperties": 16
+        },
+        "channels": {
+          "$ref": "#/$defs/portableChannels"
+        },
+        "gait": {
+          "$ref": "#/$defs/portableGait"
+        }
+      },
+      "required": [],
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "required": [
+            "keys"
+          ]
+        },
+        {
+          "required": [
+            "pose"
+          ],
+          "not": {
+            "required": [
+              "lag"
+            ]
+          }
+        }
+      ],
+      "dependentRequired": {
+        "lag": [
+          "keys"
+        ]
+      }
+    },
+    "portableAnimation": {
+      "type": "object",
+      "properties": {
+        "swish": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 4
+        },
+        "beat": {
+          "$ref": "#/$defs/portableScalar"
+        },
+        "cry": {
+          "$ref": "#/$defs/portableChannels"
+        },
+        "hold": {
+          "$ref": "#/$defs/portablePose"
+        },
+        "clips": {
+          "type": "object",
+          "properties": {
+            "idle": {
+              "$ref": "#/$defs/portableClip"
+            },
+            "walk": {
+              "$ref": "#/$defs/portableClip"
+            },
+            "run": {
+              "$ref": "#/$defs/portableClip"
+            },
+            "sit": {
+              "$ref": "#/$defs/portableClip"
+            },
+            "loading": {
+              "$ref": "#/$defs/portableClip"
+            },
+            "lieDown": {
+              "$ref": "#/$defs/portableClip"
+            },
+            "sleep": {
+              "$ref": "#/$defs/portableClip"
+            },
+            "wake": {
+              "$ref": "#/$defs/portableClip"
+            },
+            "pawLeft": {
+              "$ref": "#/$defs/portableClip"
+            },
+            "pawRight": {
+              "$ref": "#/$defs/portableClip"
+            },
+            "pawBoth": {
+              "$ref": "#/$defs/portableClip"
+            },
+            "spinFall": {
+              "$ref": "#/$defs/portableClip"
+            },
+            "purr360": {
+              "$ref": "#/$defs/portableClip"
+            },
+            "roll": {
+              "$ref": "#/$defs/portableClip"
+            }
+          },
+          "required": [
+            "idle",
+            "walk",
+            "run",
+            "sit",
+            "loading",
+            "lieDown",
+            "sleep",
+            "wake",
+            "pawLeft",
+            "pawRight",
+            "pawBoth",
+            "spinFall",
+            "purr360",
+            "roll"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "swish",
+        "beat",
+        "cry",
+        "hold",
+        "clips"
+      ],
+      "additionalProperties": false
+    },
+    "portableDimensions": {
+      "type": "object",
+      "properties": {
+        "skull": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 80
+          }
+        },
+        "tailLen": {
+          "type": "number",
+          "minimum": 0.01,
+          "maximum": 100
+        },
+        "eyeR": {
+          "type": "number",
+          "minimum": 0.01,
+          "maximum": 100
+        },
+        "eyeH": {
+          "type": "number",
+          "minimum": 0.01,
+          "maximum": 100
+        },
+        "eyeW": {
+          "type": "number",
+          "minimum": 0.01,
+          "maximum": 100
+        },
+        "spinR": {
+          "type": "number",
+          "minimum": 0.01,
+          "maximum": 100
+        },
+        "eyeAz": {
+          "type": "number",
+          "minimum": -3.142,
+          "maximum": 3.142
+        },
+        "eyeEl": {
+          "type": "number",
+          "minimum": -3.142,
+          "maximum": 3.142
+        }
+      },
+      "required": [
+        "skull",
+        "tailLen",
+        "eyeR",
+        "eyeH",
+        "eyeW",
+        "spinR",
+        "eyeAz",
+        "eyeEl"
+      ],
+      "additionalProperties": false
+    },
+    "portableLight": {
+      "type": "object",
+      "properties": {
+        "shade": {
+          "$ref": "#/$defs/portableRGB"
+        },
+        "glow": {
+          "$ref": "#/$defs/portableRGB"
+        },
+        "back": {
+          "$ref": "#/$defs/portableRGB"
+        },
+        "dark": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "bright": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "rim": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "required": [
+        "shade",
+        "glow",
+        "back",
+        "dark",
+        "bright",
+        "rim"
+      ],
+      "additionalProperties": false
+    },
+    "portableStyle": {
+      "type": "object",
+      "properties": {
+        "badge": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "prefixItems": [
+            {
+              "type": "number",
+              "minimum": -160,
+              "maximum": 160
+            },
+            {
+              "type": "number",
+              "minimum": -160,
+              "maximum": 160
+            },
+            {
+              "type": "number",
+              "minimum": 0.05,
+              "maximum": 4
+            }
+          ],
+          "items": false
+        },
+        "dim": {
+          "$ref": "#/$defs/portableDimensions"
+        },
+        "light": {
+          "$ref": "#/$defs/portableLight"
+        },
+        "peers": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 6,
+          "items": {
+            "enum": [
+              "cat",
+              "mainecoon",
+              "siamese",
+              "dog",
+              "pug",
+              "dachshund",
+              "golden",
+              "hamster",
+              "mouse",
+              "rabbit",
+              "fox",
+              "redpanda",
+              "jumping",
+              "tarantula",
+              "widow",
+              "crab"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "follow": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 32,
+          "items": {
+            "$ref": "#/$defs/portableColorSlot"
+          },
+          "uniqueItems": true
+        },
+        "keep": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 32,
+          "items": {
+            "$ref": "#/$defs/portableColorSlot"
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "badge",
+        "dim",
+        "light",
+        "peers",
+        "follow",
+        "keep"
+      ],
+      "additionalProperties": false
+    },
+    "portableGlyph": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 9,
+      "prefixItems": [
+        {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 24
+        }
+      ],
+      "items": {
+        "type": "array",
+        "minItems": 2,
+        "maxItems": 32,
+        "items": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "number",
+            "minimum": -24,
+            "maximum": 24
+          }
+        }
+      }
+    },
+    "portableEffects": {
+      "type": "object",
+      "properties": {
+        "word": {
+          "type": "string",
+          "pattern": "^[A-Z]{1,8}$"
+        },
+        "bubble": {
+          "type": "number",
+          "minimum": -80,
+          "maximum": 80
+        },
+        "spin": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "$ref": "#/$defs/portableRGB"
+          }
+        },
+        "glyphs": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "pattern": "^[A-Z]$"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/portableGlyph"
+          },
+          "maxProperties": 8
+        },
+        "print": {
+          "type": "object",
+          "properties": {
+            "pad": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 12,
+              "items": {
+                "$ref": "#/$defs/portablePad"
+              }
+            },
+            "toes": {
+              "type": "array",
+              "minItems": 0,
+              "maxItems": 12,
+              "items": {
+                "$ref": "#/$defs/portablePad"
+              }
+            }
+          },
+          "required": [
+            "pad",
+            "toes"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "word",
+        "bubble",
+        "spin",
+        "glyphs",
+        "print"
+      ],
+      "additionalProperties": false
+    },
+    "portableMP3": {
+      "type": "string",
+      "minLength": 32,
+      "maxLength": 80000,
+      "pattern": "^[A-Za-z0-9+/]+={0,2}$",
+      "description": "Standard Base64 of local MP3 audio. Each call must be mono or stereo and at most five seconds. All calls together may use 60000 decoded bytes."
+    },
+    "portableSounds": {
+      "type": "object",
+      "properties": {
+        "samples": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/id"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/portableMP3"
+          },
+          "maxProperties": 8
+        },
+        "loud": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 8,
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        },
+        "soft": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 8,
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        },
+        "sleep": {
+          "enum": [
+            "sleep",
+            "dogsleep"
+          ]
+        }
+      },
+      "required": [
+        "samples",
+        "loud",
+        "soft",
+        "sleep"
+      ],
+      "additionalProperties": false
+    },
+    "portableCoat": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "$ref": "#/$defs/portableName"
+        },
+        "fur": {
+          "$ref": "#/$defs/color"
+        },
+        "eye": {
+          "$ref": "#/$defs/color"
+        },
+        "lid": {
+          "$ref": "#/$defs/color"
+        },
+        "pupil": {
+          "$ref": "#/$defs/color"
+        },
+        "rim": {
+          "$ref": "#/$defs/color"
+        },
+        "mouth": {
+          "$ref": "#/$defs/color"
+        },
+        "glint": {
+          "$ref": "#/$defs/color"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "fur",
+        "eye",
+        "lid",
+        "pupil",
+        "rim",
+        "mouth",
+        "glint"
+      ],
+      "additionalProperties": {
+        "$ref": "#/$defs/color"
+      },
+      "propertyNames": {
+        "$ref": "#/$defs/portableColorSlot"
+      },
+      "maxProperties": 42
+    },
+    "portableName": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9 .-]{0,39}$"
+    },
+    "portableColorSlot": {
+      "type": "string",
+      "pattern": "^[a-z][a-zA-Z0-9]{0,23}$",
+      "not": {
+        "enum": [
+          "fine",
+          "animal",
+          "kind",
+          "colour",
+          "label",
+          "swatch",
+          "spin",
+          "source",
+          "base",
+          "lit",
+          "light",
+          "scale",
+          "constructor",
+          "prototype",
+          "toString",
+          "valueOf",
+          "hasOwnProperty"
+        ]
+      }
+    },
+    "portableChannel": {
+      "enum": [
+        "root.x",
+        "root.y",
+        "root.z",
+        "root.yaw",
+        "root.pitch",
+        "root.roll",
+        "root.pivotY",
+        "root.squash",
+        "pelvis.x",
+        "pelvis.y",
+        "pelvis.z",
+        "pelvis.roll",
+        "chest.x",
+        "chest.y",
+        "chest.z",
+        "chest.roll",
+        "head.x",
+        "head.y",
+        "head.z",
+        "head.yaw",
+        "head.pitch",
+        "head.roll",
+        "earL.pitch",
+        "earL.splay",
+        "earR.pitch",
+        "earR.splay",
+        "tail.lift",
+        "tail.side",
+        "tail.curlUp",
+        "tail.curlSide",
+        "tail.wave",
+        "tail.phase",
+        "tail.ground",
+        "eyes.open",
+        "eyes.lookX",
+        "eyes.lookY",
+        "eyes.happy",
+        "eyes.dizzy",
+        "eyes.phase",
+        "mouth.open",
+        "spinner.alpha",
+        "spinner.phase",
+        "shadow.alpha",
+        "shadow.scale",
+        "fx.zzz",
+        "fx.hearts",
+        "fx.stars",
+        "fx.impactL",
+        "fx.impactR",
+        "fx.purr",
+        "fx.meow",
+        "fx.loud",
+        "fx.boil",
+        "fx.phase",
+        "legFL.x",
+        "legFL.y",
+        "legFL.z",
+        "legFL.curl",
+        "legFR.x",
+        "legFR.y",
+        "legFR.z",
+        "legFR.curl",
+        "legBL.x",
+        "legBL.y",
+        "legBL.z",
+        "legBL.curl",
+        "legBR.x",
+        "legBR.y",
+        "legBR.z",
+        "legBR.curl"
+      ]
+    },
+    "portablePad": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "prefixItems": [
+        {
+          "type": "number",
+          "minimum": -64,
+          "maximum": 64
+        },
+        {
+          "type": "number",
+          "minimum": -64,
+          "maximum": 64
+        },
+        {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 64
+        },
+        {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 64
+        }
+      ],
+      "items": false
+    },
+    "hybridIdentifier": {
+      "type": "string",
+      "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,39}(?![\\s\\S])"
+    },
+    "hybridModule": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "enum": [
+            "renderer",
+            "behavior",
+            "effects",
+            "paint"
+          ]
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096,
+          "pattern": "^[\\t\\n\\r ]*function[\\t\\n\\r ]+[A-Za-z_][A-Za-z0-9_]{0,39}[\\t\\r\\n ]*\\([\\x09-\\x0D\\x20-\\x7E]*\\}[\\t\\n\\r ]*(?![\\s\\S])",
+          "description": "One restricted function. Use the matching SDK to check parameter and variable names, permitted numeric expressions, statement order and module budgets."
+        }
+      },
+      "required": [
+        "kind",
+        "source"
+      ],
+      "additionalProperties": false
+    },
+    "hybridPlugins": {
+      "type": "object",
+      "properties": {
+        "api": {
+          "const": 1
+        },
+        "modules": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 24,
+          "items": {
+            "$ref": "#/$defs/hybridModule"
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "api",
+        "modules"
+      ],
+      "additionalProperties": false,
+      "description": "Give each module a unique function name. Keep all sources within 16384 characters. Every module requires a matching call site and a recorded invocation in the final audit."
+    },
+    "hybridPaintMark": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "plugin"
+        },
+        "module": {
+          "$ref": "#/$defs/hybridIdentifier"
+        },
+        "anchor": {
+          "$ref": "#/$defs/portablePoint"
+        },
+        "args": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 8,
+          "items": {
+            "$ref": "#/$defs/hybridScalar"
+          }
+        },
+        "inks": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 8,
+          "items": {
+            "$ref": "#/$defs/portableColorSlot"
+          }
+        },
+        "when": {
+          "$ref": "#/$defs/hybridScalar"
+        }
+      },
+      "required": [
+        "type",
+        "module",
+        "anchor",
+        "args",
+        "inks"
+      ],
+      "additionalProperties": false
+    },
+    "hybridScalar": {
+      "description": "A regular expression tree or a named scalar plug-in. Use renderer in geometry, effects on fx.* channels and behavior elsewhere in animation.",
+      "oneOf": [
+        {
+          "type": "number",
+          "minimum": -512,
+          "maximum": 512
+        },
+        {
+          "type": "string"
+        },
+        {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 4,
+          "prefixItems": [
+            {
+              "type": "string",
+              "not": {
+                "const": "plugin"
+              }
+            }
+          ],
+          "items": {
+            "$ref": "#/$defs/hybridScalar"
+          }
+        },
+        {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 10,
+          "items": {
+            "$ref": "#/$defs/hybridScalar"
+          },
+          "prefixItems": [
+            {
+              "const": "plugin"
+            },
+            {
+              "$ref": "#/$defs/hybridIdentifier"
+            }
+          ]
+        }
+      ]
+    },
+    "hybridTripleExpression": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "$ref": "#/$defs/hybridScalar"
+      }
+    },
+    "hybridNode": {
+      "oneOf": [
+        {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "prefixItems": [
+            {
+              "$ref": "#/$defs/portablePoint"
+            },
+            {
+              "$ref": "#/$defs/hybridScalar"
+            }
+          ],
+          "items": false
+        },
+        {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "prefixItems": [
+            {
+              "$ref": "#/$defs/portablePoint"
+            },
+            {
+              "$ref": "#/$defs/hybridTripleExpression"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "items": false
+        }
+      ]
+    },
+    "hybridPatch": {
+      "type": "object",
+      "properties": {
+        "frame": {
+          "type": "string"
+        },
+        "center": {
+          "$ref": "#/$defs/hybridTripleExpression"
+        },
+        "radii": {
+          "$ref": "#/$defs/hybridTripleExpression"
+        },
+        "axis": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "number",
+            "minimum": -4,
+            "maximum": 4
+          }
+        },
+        "cut": {
+          "type": "number",
+          "minimum": -0.98,
+          "maximum": 0.99
+        },
+        "fade": {
+          "type": "number",
+          "minimum": 0.001,
+          "maximum": 0.5
+        },
+        "color": {
+          "$ref": "#/$defs/portableLabel"
+        }
+      },
+      "required": [
+        "frame",
+        "center",
+        "radii",
+        "axis",
+        "cut",
+        "fade",
+        "color"
+      ],
+      "additionalProperties": false
+    },
+    "hybridPart": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/portableLabel"
+            },
+            "parent": {
+              "$ref": "#/$defs/portableLabel"
+            },
+            "at": {
+              "$ref": "#/$defs/portablePoint"
+            },
+            "front": {
+              "type": "number",
+              "minimum": -100,
+              "maximum": 100
+            },
+            "bias": {
+              "type": "number",
+              "minimum": -100,
+              "maximum": 100
+            },
+            "over": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "layer": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 8
+            },
+            "color": {
+              "$ref": "#/$defs/portableLabel"
+            },
+            "grow": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 8
+            },
+            "nodes": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 20,
+              "items": {
+                "$ref": "#/$defs/hybridNode"
+              }
+            },
+            "patches": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 10,
+              "items": {
+                "$ref": "#/$defs/hybridPatch"
+              }
+            }
+          },
+          "required": [
+            "id",
+            "layer",
+            "color",
+            "nodes"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/portableLabel"
+            },
+            "parent": {
+              "$ref": "#/$defs/portableLabel"
+            },
+            "at": {
+              "$ref": "#/$defs/portablePoint"
+            },
+            "front": {
+              "type": "number",
+              "minimum": -100,
+              "maximum": 100
+            },
+            "bias": {
+              "type": "number",
+              "minimum": -100,
+              "maximum": 100
+            },
+            "over": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "draw": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 8,
+              "items": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "enum": [
+                          "disc",
+                          "curve",
+                          "helix"
+                        ]
+                      },
+                      "color": {
+                        "$ref": "#/$defs/portableLabel"
+                      },
+                      "when": {
+                        "$ref": "#/$defs/hybridScalar"
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "color"
+                    ]
+                  },
+                  {
+                    "$ref": "#/$defs/hybridPaintMark"
+                  }
+                ]
+              }
+            }
+          },
+          "required": [
+            "id",
+            "parent",
+            "at",
+            "draw"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "hybridGeometry": {
+      "type": "object",
+      "properties": {
+        "params": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/portableLabel"
+          },
+          "additionalProperties": {
+            "type": "number",
+            "minimum": -512,
+            "maximum": 512
+          },
+          "maxProperties": 48
+        },
+        "vars": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 96,
+          "items": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "prefixItems": [
+              {
+                "$ref": "#/$defs/portableLabel"
+              },
+              {
+                "$ref": "#/$defs/hybridScalar"
+              }
+            ],
+            "items": false
+          }
+        },
+        "points": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 96,
+          "items": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "prefixItems": [
+              {
+                "$ref": "#/$defs/portableLabel"
+              },
+              {
+                "$ref": "#/$defs/portablePoint"
+              }
+            ],
+            "items": false
+          }
+        },
+        "parts": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 64,
+          "items": {
+            "$ref": "#/$defs/hybridPart"
+          }
+        }
+      },
+      "required": [
+        "params",
+        "vars",
+        "points",
+        "parts"
+      ],
+      "additionalProperties": false
+    },
+    "hybridPose": {
+      "type": "object",
+      "properties": {
+        "x": {
+          "$ref": "#/$defs/hybridScalar"
+        },
+        "y": {
+          "$ref": "#/$defs/hybridScalar"
+        },
+        "z": {
+          "$ref": "#/$defs/hybridScalar"
+        },
+        "tilt": {
+          "$ref": "#/$defs/hybridScalar"
+        },
+        "roll": {
+          "$ref": "#/$defs/hybridScalar"
+        },
+        "hx": {
+          "$ref": "#/$defs/hybridScalar"
+        },
+        "hy": {
+          "$ref": "#/$defs/hybridScalar"
+        },
+        "hz": {
+          "$ref": "#/$defs/hybridScalar"
+        },
+        "yaw": {
+          "$ref": "#/$defs/hybridScalar"
+        },
+        "pitch": {
+          "$ref": "#/$defs/hybridScalar"
+        },
+        "hroll": {
+          "$ref": "#/$defs/hybridScalar"
+        },
+        "wl": {
+          "$ref": "#/$defs/hybridScalar"
+        },
+        "wr": {
+          "$ref": "#/$defs/hybridScalar"
+        },
+        "tail": {
+          "$ref": "#/$defs/hybridScalar"
+        },
+        "wag": {
+          "$ref": "#/$defs/hybridScalar"
+        },
+        "legs": {
+          "$ref": "#/$defs/hybridScalar"
+        },
+        "wave": {
+          "$ref": "#/$defs/hybridScalar"
+        },
+        "open": {
+          "$ref": "#/$defs/hybridScalar"
+        },
+        "fold": {
+          "$ref": "#/$defs/hybridScalar"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "hybridChannels": {
+      "type": "object",
+      "propertyNames": {
+        "$ref": "#/$defs/portableChannel"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/hybridScalar"
+      },
+      "maxProperties": 70
+    },
+    "hybridKeyframe": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 3,
+      "prefixItems": [
+        {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        {
+          "$ref": "#/$defs/hybridPose"
+        },
+        {
+          "const": "hit"
+        }
+      ],
+      "items": false
+    },
+    "hybridClip": {
+      "type": "object",
+      "properties": {
+        "keys": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 24,
+          "items": {
+            "$ref": "#/$defs/hybridKeyframe"
+          }
+        },
+        "pose": {
+          "$ref": "#/$defs/hybridPose"
+        },
+        "inherit": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 16,
+          "items": {
+            "$ref": "#/$defs/portableGroup"
+          },
+          "uniqueItems": true
+        },
+        "lag": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/portableGroup"
+          },
+          "additionalProperties": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 0.3
+          },
+          "maxProperties": 16
+        },
+        "channels": {
+          "$ref": "#/$defs/hybridChannels"
+        },
+        "gait": {
+          "$ref": "#/$defs/portableGait"
+        }
+      },
+      "required": [],
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "required": [
+            "keys"
+          ]
+        },
+        {
+          "required": [
+            "pose"
+          ],
+          "not": {
+            "required": [
+              "lag"
+            ]
+          }
+        }
+      ],
+      "dependentRequired": {
+        "lag": [
+          "keys"
+        ]
+      }
+    },
+    "hybridAnimation": {
+      "type": "object",
+      "properties": {
+        "swish": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 4
+        },
+        "beat": {
+          "$ref": "#/$defs/hybridScalar"
+        },
+        "cry": {
+          "$ref": "#/$defs/hybridChannels"
+        },
+        "hold": {
+          "$ref": "#/$defs/hybridPose"
+        },
+        "clips": {
+          "type": "object",
+          "properties": {
+            "idle": {
+              "$ref": "#/$defs/hybridClip"
+            },
+            "walk": {
+              "$ref": "#/$defs/hybridClip"
+            },
+            "run": {
+              "$ref": "#/$defs/hybridClip"
+            },
+            "sit": {
+              "$ref": "#/$defs/hybridClip"
+            },
+            "loading": {
+              "$ref": "#/$defs/hybridClip"
+            },
+            "lieDown": {
+              "$ref": "#/$defs/hybridClip"
+            },
+            "sleep": {
+              "$ref": "#/$defs/hybridClip"
+            },
+            "wake": {
+              "$ref": "#/$defs/hybridClip"
+            },
+            "pawLeft": {
+              "$ref": "#/$defs/hybridClip"
+            },
+            "pawRight": {
+              "$ref": "#/$defs/hybridClip"
+            },
+            "pawBoth": {
+              "$ref": "#/$defs/hybridClip"
+            },
+            "spinFall": {
+              "$ref": "#/$defs/hybridClip"
+            },
+            "purr360": {
+              "$ref": "#/$defs/hybridClip"
+            },
+            "roll": {
+              "$ref": "#/$defs/hybridClip"
+            }
+          },
+          "required": [
+            "idle",
+            "walk",
+            "run",
+            "sit",
+            "loading",
+            "lieDown",
+            "sleep",
+            "wake",
+            "pawLeft",
+            "pawRight",
+            "pawBoth",
+            "spinFall",
+            "purr360",
+            "roll"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "swish",
+        "beat",
+        "cry",
+        "hold",
+        "clips"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "format": {
+          "const": "meow.pet"
+        },
+        "version": {
+          "const": "1.0"
+        },
+        "template": {
+          "const": "tiger"
+        },
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "$ref": "#/$defs/name"
+        },
+        "coats": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 16,
+          "items": {
+            "$ref": "#/$defs/coat"
+          },
+          "uniqueItems": true,
+          "description": "Use a unique ID for each coat. Run SDK validation to catch duplicate IDs with different colours."
+        },
+        "group": {
+          "const": "Wild"
+        },
+        "word": {
+          "const": "ROAR"
+        },
+        "scale": {
+          "$ref": "#/$defs/scale"
+        },
+        "head": {
+          "$ref": "#/$defs/scale"
+        },
+        "headPull": {
+          "$ref": "#/$defs/scale"
+        },
+        "badge": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "prefixItems": [
+            {
+              "$ref": "#/$defs/distance"
+            },
+            {
+              "$ref": "#/$defs/distance"
+            },
+            {
+              "$ref": "#/$defs/scale"
+            }
+          ],
+          "items": false
+        },
+        "earRadius": {
+          "$ref": "#/$defs/radius"
+        },
+        "earMelt": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 8
+        },
+        "dim": {
+          "$ref": "#/$defs/dim"
+        },
+        "body": {
+          "$ref": "#/$defs/body"
+        },
+        "baseMuzzle": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 6,
+          "items": {
+            "$ref": "#/$defs/ellipsoid"
+          }
+        },
+        "cheekFluff": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 1,
+          "items": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 4,
+            "items": {
+              "$ref": "#/$defs/ellipsoid"
+            }
+          }
+        },
+        "mask": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "prefixItems": [
+              {
+                "$ref": "#/$defs/point"
+              },
+              {
+                "$ref": "#/$defs/arc"
+              }
+            ],
+            "items": false
+          }
+        },
+        "torsoStripes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 12,
+          "items": {
+            "$ref": "#/$defs/torsoStripe"
+          }
+        },
+        "legStripePositions": {
+          "type": "object",
+          "properties": {
+            "front": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "$ref": "#/$defs/fraction"
+              }
+            },
+            "back": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "$ref": "#/$defs/fraction"
+              }
+            }
+          },
+          "required": [
+            "front",
+            "back"
+          ],
+          "additionalProperties": false
+        },
+        "tailRings": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 10,
+          "items": {
+            "type": "number",
+            "minimum": 0,
+            "exclusiveMaximum": 11
+          }
+        },
+        "tailTipSegments": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 11
+        },
+        "letters": {
+          "$ref": "#/$defs/letters"
+        },
+        "print": {
+          "$ref": "#/$defs/print"
+        },
+        "voices": {
+          "$ref": "#/$defs/voices"
+        },
+        "motion": {
+          "$ref": "#/$defs/motion"
+        }
+      },
+      "required": [
+        "format",
+        "version",
+        "template",
+        "id",
+        "name",
+        "coats",
+        "group",
+        "word",
+        "scale",
+        "head",
+        "headPull",
+        "badge",
+        "earRadius",
+        "earMelt",
+        "dim",
+        "body",
+        "baseMuzzle",
+        "cheekFluff",
+        "mask",
+        "torsoStripes",
+        "legStripePositions",
+        "tailRings",
+        "tailTipSegments",
+        "letters",
+        "print",
+        "voices",
+        "motion"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "format": {
+          "const": "meow.pet"
+        },
+        "version": {
+          "const": "1.0"
+        },
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "$ref": "#/$defs/name"
+        },
+        "template": {
+          "const": "canine"
+        },
+        "breed": {
+          "const": "schnauzer"
+        },
+        "scale": {
+          "type": "number",
+          "minimum": 0.8,
+          "maximum": 1.15
+        },
+        "head": {
+          "type": "number",
+          "minimum": 0.8,
+          "maximum": 1
+        },
+        "earLength": {
+          "type": "number",
+          "minimum": 12,
+          "maximum": 23
+        },
+        "beardLength": {
+          "type": "number",
+          "minimum": 6,
+          "maximum": 16
+        },
+        "browSize": {
+          "type": "number",
+          "minimum": 0.65,
+          "maximum": 1.25
+        },
+        "tailLength": {
+          "type": "number",
+          "minimum": 19,
+          "maximum": 39
+        },
+        "motion": {
+          "type": "object",
+          "properties": {
+            "wag": {
+              "type": "number",
+              "minimum": 0.5,
+              "maximum": 1.35
+            },
+            "tilt": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 20
+            },
+            "bounce": {
+              "type": "number",
+              "minimum": 0.5,
+              "maximum": 1.25
+            }
+          },
+          "required": [
+            "wag",
+            "tilt",
+            "bounce"
+          ],
+          "additionalProperties": false
+        },
+        "coats": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 16,
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/id"
+              },
+              "name": {
+                "$ref": "#/$defs/canineCoatName"
+              },
+              "fur": {
+                "$ref": "#/$defs/color"
+              },
+              "rim": {
+                "$ref": "#/$defs/color"
+              },
+              "eye": {
+                "$ref": "#/$defs/color"
+              },
+              "iris": {
+                "$ref": "#/$defs/color"
+              },
+              "ear": {
+                "$ref": "#/$defs/color"
+              },
+              "tan": {
+                "$ref": "#/$defs/color"
+              },
+              "brow": {
+                "$ref": "#/$defs/color"
+              },
+              "beard": {
+                "$ref": "#/$defs/color"
+              },
+              "sock": {
+                "$ref": "#/$defs/color"
+              },
+              "nose": {
+                "$ref": "#/$defs/color"
+              },
+              "outline": {
+                "$ref": "#/$defs/color"
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "fur",
+              "rim",
+              "eye",
+              "iris",
+              "ear",
+              "tan",
+              "brow",
+              "beard",
+              "sock",
+              "nose"
+            ],
+            "additionalProperties": false
+          },
+          "uniqueItems": true,
+          "description": "Use a unique ID for each coat. Run SDK validation to catch duplicate IDs with different colours."
+        }
+      },
+      "required": [
+        "format",
+        "version",
+        "id",
+        "name",
+        "template",
+        "breed",
+        "scale",
+        "head",
+        "earLength",
+        "beardLength",
+        "browSize",
+        "tailLength",
+        "motion",
+        "coats"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "format": {
+          "const": "meow.pet"
+        },
+        "version": {
+          "const": "1.0"
+        },
+        "template": {
+          "const": "native"
+        },
+        "base": {
+          "type": "string",
+          "enum": [
+            "cat",
+            "crab",
+            "dachshund",
+            "dog",
+            "fox",
+            "golden",
+            "hamster",
+            "jumping",
+            "mainecoon",
+            "mouse",
+            "pug",
+            "rabbit",
+            "redpanda",
+            "siamese",
+            "tarantula",
+            "widow"
+          ]
+        },
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "$ref": "#/$defs/name"
+        },
+        "scale": {
+          "type": "number",
+          "minimum": 0.88,
+          "maximum": 1.12
+        },
+        "motion": {
+          "type": "object",
+          "properties": {
+            "bounce": {
+              "type": "number",
+              "minimum": 0.85,
+              "maximum": 1.15
+            },
+            "tilt": {
+              "type": "number",
+              "minimum": 0.85,
+              "maximum": 1.15
+            }
+          },
+          "required": [
+            "bounce",
+            "tilt"
+          ],
+          "additionalProperties": false
+        },
+        "coats": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 16,
+          "uniqueItems": true,
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/id"
+              },
+              "name": {
+                "$ref": "#/$defs/name"
+              },
+              "source": {
+                "type": "string"
+              },
+              "colors": {
+                "type": "object"
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "source",
+              "colors"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "format",
+        "version",
+        "template",
+        "base",
+        "id",
+        "name",
+        "scale",
+        "motion",
+        "coats"
+      ],
+      "additionalProperties": false,
+      "description": "Keep the original skeleton, motion and occlusion. Include exactly the colour keys for each source. Multiple coats can share a source but must have distinct IDs.",
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "base": {
+              "const": "cat"
+            },
+            "coats": {
+              "type": "array",
+              "items": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "source": {
+                        "enum": [
+                          "black"
+                        ]
+                      },
+                      "colors": {
+                        "$ref": "#/$defs/nativeColors-black"
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "source": {
+                        "enum": [
+                          "orange",
+                          "cat-grey",
+                          "cat-cream",
+                          "cat-brown"
+                        ]
+                      },
+                      "colors": {
+                        "$ref": "#/$defs/nativeColors-orange"
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "source": {
+                        "enum": [
+                          "cat-white"
+                        ]
+                      },
+                      "colors": {
+                        "$ref": "#/$defs/nativeColors-cat-white"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "properties": {
+            "base": {
+              "const": "crab"
+            },
+            "coats": {
+              "type": "array",
+              "items": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "source": {
+                        "enum": [
+                          "crab"
+                        ]
+                      },
+                      "colors": {
+                        "$ref": "#/$defs/nativeColors-crab"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "properties": {
+            "base": {
+              "const": "dachshund"
+            },
+            "coats": {
+              "type": "array",
+              "items": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "source": {
+                        "enum": [
+                          "dachshund",
+                          "dachshund-red",
+                          "dachshund-chocolate",
+                          "dachshund-cream",
+                          "dachshund-grey"
+                        ]
+                      },
+                      "colors": {
+                        "$ref": "#/$defs/nativeColors-dachshund"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "properties": {
+            "base": {
+              "const": "dog"
+            },
+            "coats": {
+              "type": "array",
+              "items": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "source": {
+                        "enum": [
+                          "dog",
+                          "dog-golden",
+                          "dog-black",
+                          "dog-grey",
+                          "dog-red"
+                        ]
+                      },
+                      "colors": {
+                        "$ref": "#/$defs/nativeColors-dachshund"
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "source": {
+                        "enum": [
+                          "dog-white"
+                        ]
+                      },
+                      "colors": {
+                        "$ref": "#/$defs/nativeColors-dog-white"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "properties": {
+            "base": {
+              "const": "fox"
+            },
+            "coats": {
+              "type": "array",
+              "items": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "source": {
+                        "enum": [
+                          "fox"
+                        ]
+                      },
+                      "colors": {
+                        "$ref": "#/$defs/nativeColors-fox"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "properties": {
+            "base": {
+              "const": "golden"
+            },
+            "coats": {
+              "type": "array",
+              "items": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "source": {
+                        "enum": [
+                          "golden"
+                        ]
+                      },
+                      "colors": {
+                        "$ref": "#/$defs/nativeColors-dachshund"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "properties": {
+            "base": {
+              "const": "hamster"
+            },
+            "coats": {
+              "type": "array",
+              "items": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "source": {
+                        "enum": [
+                          "hamster",
+                          "hamster-grey",
+                          "hamster-brown",
+                          "hamster-black"
+                        ]
+                      },
+                      "colors": {
+                        "$ref": "#/$defs/nativeColors-hamster"
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "source": {
+                        "enum": [
+                          "hamster-white"
+                        ]
+                      },
+                      "colors": {
+                        "$ref": "#/$defs/nativeColors-hamster-white"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "properties": {
+            "base": {
+              "const": "jumping"
+            },
+            "coats": {
+              "type": "array",
+              "items": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "source": {
+                        "enum": [
+                          "jumping",
+                          "jumping-orange",
+                          "jumping-grey",
+                          "jumping-red",
+                          "jumping-peacock",
+                          "jumping-green"
+                        ]
+                      },
+                      "colors": {
+                        "$ref": "#/$defs/nativeColors-jumping"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "properties": {
+            "base": {
+              "const": "mainecoon"
+            },
+            "coats": {
+              "type": "array",
+              "items": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "source": {
+                        "enum": [
+                          "mainecoon",
+                          "mainecoon-silver",
+                          "mainecoon-red"
+                        ]
+                      },
+                      "colors": {
+                        "$ref": "#/$defs/nativeColors-mainecoon"
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "source": {
+                        "enum": [
+                          "mainecoon-smoke",
+                          "mainecoon-blue"
+                        ]
+                      },
+                      "colors": {
+                        "$ref": "#/$defs/nativeColors-mainecoon-smoke"
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "source": {
+                        "enum": [
+                          "mainecoon-white"
+                        ]
+                      },
+                      "colors": {
+                        "$ref": "#/$defs/nativeColors-mainecoon-white"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "properties": {
+            "base": {
+              "const": "mouse"
+            },
+            "coats": {
+              "type": "array",
+              "items": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "source": {
+                        "enum": [
+                          "mouse",
+                          "mouse-brown",
+                          "mouse-black",
+                          "mouse-champagne",
+                          "mouse-fawn"
+                        ]
+                      },
+                      "colors": {
+                        "$ref": "#/$defs/nativeColors-mouse"
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "source": {
+                        "enum": [
+                          "mouse-white"
+                        ]
+                      },
+                      "colors": {
+                        "$ref": "#/$defs/nativeColors-mouse-white"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "properties": {
+            "base": {
+              "const": "pug"
+            },
+            "coats": {
+              "type": "array",
+              "items": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "source": {
+                        "enum": [
+                          "pug",
+                          "pug-black",
+                          "pug-apricot",
+                          "pug-silver",
+                          "pug-chocolate"
+                        ]
+                      },
+                      "colors": {
+                        "$ref": "#/$defs/nativeColors-dachshund"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "properties": {
+            "base": {
+              "const": "rabbit"
+            },
+            "coats": {
+              "type": "array",
+              "items": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "source": {
+                        "enum": [
+                          "rabbit",
+                          "rabbit-brown",
+                          "rabbit-black",
+                          "rabbit-cream"
+                        ]
+                      },
+                      "colors": {
+                        "$ref": "#/$defs/nativeColors-rabbit"
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "source": {
+                        "enum": [
+                          "rabbit-white"
+                        ]
+                      },
+                      "colors": {
+                        "$ref": "#/$defs/nativeColors-rabbit-white"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "properties": {
+            "base": {
+              "const": "redpanda"
+            },
+            "coats": {
+              "type": "array",
+              "items": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "source": {
+                        "enum": [
+                          "redpanda"
+                        ]
+                      },
+                      "colors": {
+                        "$ref": "#/$defs/nativeColors-redpanda"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "properties": {
+            "base": {
+              "const": "siamese"
+            },
+            "coats": {
+              "type": "array",
+              "items": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "source": {
+                        "enum": [
+                          "siamese",
+                          "siamese-blue",
+                          "siamese-chocolate",
+                          "siamese-lilac",
+                          "siamese-red"
+                        ]
+                      },
+                      "colors": {
+                        "$ref": "#/$defs/nativeColors-siamese"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "properties": {
+            "base": {
+              "const": "tarantula"
+            },
+            "coats": {
+              "type": "array",
+              "items": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "source": {
+                        "enum": [
+                          "tarantula"
+                        ]
+                      },
+                      "colors": {
+                        "$ref": "#/$defs/nativeColors-tarantula"
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "source": {
+                        "enum": [
+                          "tarantula-blue",
+                          "tarantula-rose"
+                        ]
+                      },
+                      "colors": {
+                        "$ref": "#/$defs/nativeColors-tarantula-blue"
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "source": {
+                        "enum": [
+                          "tarantula-gold"
+                        ]
+                      },
+                      "colors": {
+                        "$ref": "#/$defs/nativeColors-tarantula-gold"
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "source": {
+                        "enum": [
+                          "tarantula-pink"
+                        ]
+                      },
+                      "colors": {
+                        "$ref": "#/$defs/nativeColors-tarantula-pink"
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "source": {
+                        "enum": [
+                          "tarantula-green"
+                        ]
+                      },
+                      "colors": {
+                        "$ref": "#/$defs/nativeColors-tarantula-green"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "properties": {
+            "base": {
+              "const": "widow"
+            },
+            "coats": {
+              "type": "array",
+              "items": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "source": {
+                        "enum": [
+                          "widow",
+                          "widow-brown",
+                          "widow-plum"
+                        ]
+                      },
+                      "colors": {
+                        "$ref": "#/$defs/nativeColors-widow"
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "source": {
+                        "enum": [
+                          "widow-red"
+                        ]
+                      },
+                      "colors": {
+                        "$ref": "#/$defs/nativeColors-widow-red"
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "source": {
+                        "enum": [
+                          "widow-white"
+                        ]
+                      },
+                      "colors": {
+                        "$ref": "#/$defs/nativeColors-widow-white"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "format": {
+          "const": "meow.pet"
+        },
+        "version": {
+          "const": "1.0"
+        },
+        "template": {
+          "const": "studio"
+        },
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "$ref": "#/$defs/name"
+        },
+        "coats": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 16,
+          "items": {
+            "$ref": "#/$defs/studioCoat"
+          },
+          "uniqueItems": true,
+          "description": "Use a unique ID for each coat. Run SDK validation to catch duplicate IDs with different colours."
+        },
+        "group": {
+          "const": "Wild"
+        },
+        "word": {
+          "const": "MEOW"
+        },
+        "scale": {
+          "$ref": "#/$defs/scale"
+        },
+        "head": {
+          "$ref": "#/$defs/scale"
+        },
+        "headPull": {
+          "$ref": "#/$defs/scale"
+        },
+        "badge": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "prefixItems": [
+            {
+              "$ref": "#/$defs/distance"
+            },
+            {
+              "$ref": "#/$defs/distance"
+            },
+            {
+              "$ref": "#/$defs/scale"
+            }
+          ],
+          "items": false
+        },
+        "earRadius": {
+          "$ref": "#/$defs/radius"
+        },
+        "earMelt": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 8
+        },
+        "dim": {
+          "$ref": "#/$defs/dim"
+        },
+        "body": {
+          "$ref": "#/$defs/body"
+        },
+        "baseMuzzle": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 6,
+          "items": {
+            "$ref": "#/$defs/ellipsoid"
+          }
+        },
+        "cheekFluff": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 1,
+          "items": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 4,
+            "items": {
+              "$ref": "#/$defs/ellipsoid"
+            }
+          }
+        },
+        "mask": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "prefixItems": [
+              {
+                "$ref": "#/$defs/point"
+              },
+              {
+                "$ref": "#/$defs/arc"
+              }
+            ],
+            "items": false
+          }
+        },
+        "tailRings": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 10,
+          "items": {
+            "type": "number",
+            "minimum": 0,
+            "exclusiveMaximum": 11
+          }
+        },
+        "tailTipSegments": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 11
+        },
+        "print": {
+          "$ref": "#/$defs/print"
+        },
+        "motion": {
+          "$ref": "#/$defs/motion"
+        },
+        "species": {
+          "$ref": "#/$defs/id"
+        },
+        "voice": {
+          "type": "string",
+          "enum": [
+            "cat",
+            "soft"
+          ]
+        },
+        "shape": {
+          "$ref": "#/$defs/studioShape"
+        },
+        "patterns": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 160,
+          "items": {
+            "$ref": "#/$defs/studioPattern"
+          }
+        }
+      },
+      "required": [
+        "format",
+        "version",
+        "template",
+        "id",
+        "name",
+        "coats",
+        "group",
+        "word",
+        "scale",
+        "head",
+        "headPull",
+        "badge",
+        "earRadius",
+        "earMelt",
+        "dim",
+        "body",
+        "baseMuzzle",
+        "cheekFluff",
+        "mask",
+        "tailRings",
+        "tailTipSegments",
+        "print",
+        "motion",
+        "species",
+        "voice",
+        "shape",
+        "patterns"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "format": {
+          "const": "meow.pet"
+        },
+        "version": {
+          "const": "1.0"
+        },
+        "template": {
+          "const": "articulated"
+        },
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "$ref": "#/$defs/name"
+        },
+        "species": {
+          "$ref": "#/$defs/id"
+        },
+        "rig": {
+          "enum": [
+            "penguin",
+            "elephant"
+          ]
+        },
+        "scale": {
+          "type": "number",
+          "minimum": 0.6,
+          "maximum": 1.35
+        },
+        "face": {
+          "type": "object",
+          "properties": {
+            "eyeAz": {
+              "type": "number",
+              "minimum": 0.24,
+              "maximum": 0.95
+            },
+            "eyeEl": {
+              "type": "number",
+              "minimum": -0.28,
+              "maximum": 0.38
+            },
+            "eyeR": {
+              "type": "number",
+              "minimum": 3,
+              "maximum": 8
+            }
+          },
+          "required": [
+            "eyeAz",
+            "eyeEl",
+            "eyeR"
+          ],
+          "additionalProperties": false
+        },
+        "coats": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/jointCoat"
+          },
+          "minItems": 1,
+          "maxItems": 16
+        },
+        "bones": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/joint"
+          },
+          "minItems": 3,
+          "maxItems": 42
+        },
+        "tracks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/jointTrack"
+          },
+          "minItems": 3,
+          "maxItems": 160
+        }
+      },
+      "required": [
+        "format",
+        "version",
+        "template",
+        "id",
+        "name",
+        "species",
+        "rig",
+        "scale",
+        "face",
+        "coats",
+        "bones",
+        "tracks"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "format": {
+          "const": "meow.pet"
+        },
+        "version": {
+          "const": "1.0"
+        },
+        "template": {
+          "const": "longhair"
+        },
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "$ref": "#/$defs/name"
+        },
+        "scale": {
+          "type": "number",
+          "minimum": 0.88,
+          "maximum": 1.12
+        },
+        "shape": {
+          "$ref": "#/$defs/longhairShape"
+        },
+        "motion": {
+          "type": "object",
+          "properties": {
+            "bounce": {
+              "type": "number",
+              "minimum": 0.85,
+              "maximum": 1.15
+            },
+            "tilt": {
+              "type": "number",
+              "minimum": 0.85,
+              "maximum": 1.15
+            }
+          },
+          "required": [
+            "bounce",
+            "tilt"
+          ],
+          "additionalProperties": false
+        },
+        "coats": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 16,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/longhairCoat"
+          }
+        }
+      },
+      "required": [
+        "format",
+        "version",
+        "template",
+        "id",
+        "name",
+        "scale",
+        "shape",
+        "motion",
+        "coats"
+      ],
+      "additionalProperties": false,
+      "description": "Use the Maine Coon gait and integrated coat. tailDrop is in degrees. Each coat needs a distinct ID and nine colour fields."
+    },
+    {
+      "type": "object",
+      "properties": {
+        "format": {
+          "const": "meow.pet"
+        },
+        "version": {
+          "const": "1.0"
+        },
+        "template": {
+          "const": "portable"
+        },
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "$ref": "#/$defs/portableName"
+        },
+        "scale": {
+          "type": "number",
+          "minimum": 0.2,
+          "maximum": 2
+        },
+        "skeleton": {
+          "$ref": "#/$defs/portableSkeleton"
+        },
+        "geometry": {
+          "$ref": "#/$defs/portableGeometry"
+        },
+        "animation": {
+          "$ref": "#/$defs/portableAnimation"
+        },
+        "effects": {
+          "$ref": "#/$defs/portableEffects"
+        },
+        "style": {
+          "$ref": "#/$defs/portableStyle"
+        },
+        "sounds": {
+          "$ref": "#/$defs/portableSounds"
+        },
+        "coats": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 8,
+          "items": {
+            "$ref": "#/$defs/portableCoat"
+          }
+        }
+      },
+      "required": [
+        "format",
+        "version",
+        "template",
+        "id",
+        "name",
+        "scale",
+        "skeleton",
+        "geometry",
+        "animation",
+        "effects",
+        "style",
+        "sounds",
+        "coats"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "format": {
+          "const": "meow.pet"
+        },
+        "version": {
+          "const": "1.0"
+        },
+        "template": {
+          "const": "portable"
+        },
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "$ref": "#/$defs/portableName"
+        },
+        "scale": {
+          "type": "number",
+          "minimum": 0.2,
+          "maximum": 2
+        },
+        "skeleton": {
+          "$ref": "#/$defs/portableSkeleton"
+        },
+        "geometry": {
+          "$ref": "#/$defs/hybridGeometry"
+        },
+        "animation": {
+          "$ref": "#/$defs/hybridAnimation"
+        },
+        "effects": {
+          "$ref": "#/$defs/portableEffects"
+        },
+        "style": {
+          "$ref": "#/$defs/portableStyle"
+        },
+        "sounds": {
+          "$ref": "#/$defs/portableSounds"
+        },
+        "coats": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 8,
+          "items": {
+            "$ref": "#/$defs/portableCoat"
+          }
+        },
+        "plugins": {
+          "$ref": "#/$defs/hybridPlugins"
+        }
+      },
+      "required": [
+        "format",
+        "version",
+        "template",
+        "id",
+        "name",
+        "scale",
+        "skeleton",
+        "geometry",
+        "animation",
+        "effects",
+        "style",
+        "sounds",
+        "coats",
+        "plugins"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "format": {
+          "const": "meow.pet"
+        },
+        "schema": {
+          "const": 2
+        },
+        "revision": {
+          "const": 3
+        },
+        "template": {
+          "const": "tiger"
+        },
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "$ref": "#/$defs/name"
+        },
+        "coats": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 16,
+          "items": {
+            "$ref": "#/$defs/coat"
+          },
+          "uniqueItems": true,
+          "description": "Use a unique ID for each coat. Run SDK validation to catch duplicate IDs with different colours."
+        },
+        "group": {
+          "const": "Wild"
+        },
+        "word": {
+          "const": "ROAR"
+        },
+        "scale": {
+          "$ref": "#/$defs/scale"
+        },
+        "head": {
+          "$ref": "#/$defs/scale"
+        },
+        "headPull": {
+          "$ref": "#/$defs/scale"
+        },
+        "badge": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "prefixItems": [
+            {
+              "$ref": "#/$defs/distance"
+            },
+            {
+              "$ref": "#/$defs/distance"
+            },
+            {
+              "$ref": "#/$defs/scale"
+            }
+          ],
+          "items": false
+        },
+        "earRadius": {
+          "$ref": "#/$defs/radius"
+        },
+        "earMelt": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 8
+        },
+        "dim": {
+          "$ref": "#/$defs/dim"
+        },
+        "body": {
+          "$ref": "#/$defs/body"
+        },
+        "baseMuzzle": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 6,
+          "items": {
+            "$ref": "#/$defs/ellipsoid"
+          }
+        },
+        "cheekFluff": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 1,
+          "items": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 4,
+            "items": {
+              "$ref": "#/$defs/ellipsoid"
+            }
+          }
+        },
+        "mask": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "prefixItems": [
+              {
+                "$ref": "#/$defs/point"
+              },
+              {
+                "$ref": "#/$defs/arc"
+              }
+            ],
+            "items": false
+          }
+        },
+        "torsoStripes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 12,
+          "items": {
+            "$ref": "#/$defs/torsoStripe"
+          }
+        },
+        "legStripePositions": {
+          "type": "object",
+          "properties": {
+            "front": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "$ref": "#/$defs/fraction"
+              }
+            },
+            "back": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "$ref": "#/$defs/fraction"
+              }
+            }
+          },
+          "required": [
+            "front",
+            "back"
+          ],
+          "additionalProperties": false
+        },
+        "tailRings": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 10,
+          "items": {
+            "type": "number",
+            "minimum": 0,
+            "exclusiveMaximum": 11
+          }
+        },
+        "tailTipSegments": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 11
+        },
+        "letters": {
+          "$ref": "#/$defs/letters"
+        },
+        "print": {
+          "$ref": "#/$defs/print"
+        },
+        "voices": {
+          "$ref": "#/$defs/voices"
+        },
+        "motion": {
+          "$ref": "#/$defs/motion"
+        }
+      },
+      "required": [
+        "format",
+        "schema",
+        "revision",
+        "template",
+        "id",
+        "name",
+        "coats",
+        "group",
+        "word",
+        "scale",
+        "head",
+        "headPull",
+        "badge",
+        "earRadius",
+        "earMelt",
+        "dim",
+        "body",
+        "baseMuzzle",
+        "cheekFluff",
+        "mask",
+        "torsoStripes",
+        "legStripePositions",
+        "tailRings",
+        "tailTipSegments",
+        "letters",
+        "print",
+        "voices",
+        "motion"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "format": {
+          "const": "meow.pet"
+        },
+        "schema": {
+          "const": 2
+        },
+        "revision": {
+          "const": 3
+        },
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "$ref": "#/$defs/name"
+        },
+        "template": {
+          "const": "canine"
+        },
+        "breed": {
+          "const": "schnauzer"
+        },
+        "scale": {
+          "type": "number",
+          "minimum": 0.8,
+          "maximum": 1.15
+        },
+        "head": {
+          "type": "number",
+          "minimum": 0.8,
+          "maximum": 1
+        },
+        "earLength": {
+          "type": "number",
+          "minimum": 12,
+          "maximum": 23
+        },
+        "beardLength": {
+          "type": "number",
+          "minimum": 6,
+          "maximum": 16
+        },
+        "browSize": {
+          "type": "number",
+          "minimum": 0.65,
+          "maximum": 1.25
+        },
+        "tailLength": {
+          "type": "number",
+          "minimum": 19,
+          "maximum": 39
+        },
+        "motion": {
+          "type": "object",
+          "properties": {
+            "wag": {
+              "type": "number",
+              "minimum": 0.5,
+              "maximum": 1.35
+            },
+            "tilt": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 20
+            },
+            "bounce": {
+              "type": "number",
+              "minimum": 0.5,
+              "maximum": 1.25
+            }
+          },
+          "required": [
+            "wag",
+            "tilt",
+            "bounce"
+          ],
+          "additionalProperties": false
+        },
+        "coats": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 16,
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/id"
+              },
+              "name": {
+                "$ref": "#/$defs/canineCoatName"
+              },
+              "fur": {
+                "$ref": "#/$defs/color"
+              },
+              "rim": {
+                "$ref": "#/$defs/color"
+              },
+              "eye": {
+                "$ref": "#/$defs/color"
+              },
+              "iris": {
+                "$ref": "#/$defs/color"
+              },
+              "ear": {
+                "$ref": "#/$defs/color"
+              },
+              "tan": {
+                "$ref": "#/$defs/color"
+              },
+              "brow": {
+                "$ref": "#/$defs/color"
+              },
+              "beard": {
+                "$ref": "#/$defs/color"
+              },
+              "sock": {
+                "$ref": "#/$defs/color"
+              },
+              "nose": {
+                "$ref": "#/$defs/color"
+              },
+              "outline": {
+                "$ref": "#/$defs/color"
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "fur",
+              "rim",
+              "eye",
+              "iris",
+              "ear",
+              "tan",
+              "brow",
+              "beard",
+              "sock",
+              "nose"
+            ],
+            "additionalProperties": false
+          },
+          "uniqueItems": true,
+          "description": "Use a unique ID for each coat. Run SDK validation to catch duplicate IDs with different colours."
+        }
+      },
+      "required": [
+        "format",
+        "schema",
+        "revision",
+        "id",
+        "name",
+        "template",
+        "breed",
+        "scale",
+        "head",
+        "earLength",
+        "beardLength",
+        "browSize",
+        "tailLength",
+        "motion",
+        "coats"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "format": {
+          "const": "meow.pet"
+        },
+        "schema": {
+          "const": 2
+        },
+        "revision": {
+          "const": 3
+        },
+        "template": {
+          "const": "native"
+        },
+        "base": {
+          "type": "string",
+          "enum": [
+            "cat",
+            "crab",
+            "dachshund",
+            "dog",
+            "fox",
+            "golden",
+            "hamster",
+            "jumping",
+            "mainecoon",
+            "mouse",
+            "pug",
+            "rabbit",
+            "redpanda",
+            "siamese",
+            "tarantula",
+            "widow"
+          ]
+        },
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "$ref": "#/$defs/name"
+        },
+        "scale": {
+          "type": "number",
+          "minimum": 0.88,
+          "maximum": 1.12
+        },
+        "motion": {
+          "type": "object",
+          "properties": {
+            "bounce": {
+              "type": "number",
+              "minimum": 0.85,
+              "maximum": 1.15
+            },
+            "tilt": {
+              "type": "number",
+              "minimum": 0.85,
+              "maximum": 1.15
+            }
+          },
+          "required": [
+            "bounce",
+            "tilt"
+          ],
+          "additionalProperties": false
+        },
+        "coats": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 16,
+          "uniqueItems": true,
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/id"
+              },
+              "name": {
+                "$ref": "#/$defs/name"
+              },
+              "source": {
+                "type": "string"
+              },
+              "colors": {
+                "type": "object"
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "source",
+              "colors"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "format",
+        "schema",
+        "revision",
+        "template",
+        "base",
+        "id",
+        "name",
+        "scale",
+        "motion",
+        "coats"
+      ],
+      "additionalProperties": false,
+      "description": "Keep the original skeleton, motion and occlusion. Include exactly the colour keys for each source. Multiple coats can share a source but must have distinct IDs.",
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "base": {
+              "const": "cat"
+            },
+            "coats": {
+              "type": "array",
+              "items": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "source": {
+                        "enum": [
+                          "black"
+                        ]
+                      },
+                      "colors": {
+                        "$ref": "#/$defs/nativeColors-black"
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "source": {
+                        "enum": [
+                          "orange",
+                          "cat-grey",
+                          "cat-cream",
+                          "cat-brown"
+                        ]
+                      },
+                      "colors": {
+                        "$ref": "#/$defs/nativeColors-orange"
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "source": {
+                        "enum": [
+                          "cat-white"
+                        ]
+                      },
+                      "colors": {
+                        "$ref": "#/$defs/nativeColors-cat-white"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "properties": {
+            "base": {
+              "const": "crab"
+            },
+            "coats": {
+              "type": "array",
+              "items": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "source": {
+                        "enum": [
+                          "crab"
+                        ]
+                      },
+                      "colors": {
+                        "$ref": "#/$defs/nativeColors-crab"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "properties": {
+            "base": {
+              "const": "dachshund"
+            },
+            "coats": {
+              "type": "array",
+              "items": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "source": {
+                        "enum": [
+                          "dachshund",
+                          "dachshund-red",
+                          "dachshund-chocolate",
+                          "dachshund-cream",
+                          "dachshund-grey"
+                        ]
+                      },
+                      "colors": {
+                        "$ref": "#/$defs/nativeColors-dachshund"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "properties": {
+            "base": {
+              "const": "dog"
+            },
+            "coats": {
+              "type": "array",
+              "items": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "source": {
+                        "enum": [
+                          "dog",
+                          "dog-golden",
+                          "dog-black",
+                          "dog-grey",
+                          "dog-red"
+                        ]
+                      },
+                      "colors": {
+                        "$ref": "#/$defs/nativeColors-dachshund"
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "source": {
+                        "enum": [
+                          "dog-white"
+                        ]
+                      },
+                      "colors": {
+                        "$ref": "#/$defs/nativeColors-dog-white"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "properties": {
+            "base": {
+              "const": "fox"
+            },
+            "coats": {
+              "type": "array",
+              "items": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "source": {
+                        "enum": [
+                          "fox"
+                        ]
+                      },
+                      "colors": {
+                        "$ref": "#/$defs/nativeColors-fox"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "properties": {
+            "base": {
+              "const": "golden"
+            },
+            "coats": {
+              "type": "array",
+              "items": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "source": {
+                        "enum": [
+                          "golden"
+                        ]
+                      },
+                      "colors": {
+                        "$ref": "#/$defs/nativeColors-dachshund"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "properties": {
+            "base": {
+              "const": "hamster"
+            },
+            "coats": {
+              "type": "array",
+              "items": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "source": {
+                        "enum": [
+                          "hamster",
+                          "hamster-grey",
+                          "hamster-brown",
+                          "hamster-black"
+                        ]
+                      },
+                      "colors": {
+                        "$ref": "#/$defs/nativeColors-hamster"
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "source": {
+                        "enum": [
+                          "hamster-white"
+                        ]
+                      },
+                      "colors": {
+                        "$ref": "#/$defs/nativeColors-hamster-white"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "properties": {
+            "base": {
+              "const": "jumping"
+            },
+            "coats": {
+              "type": "array",
+              "items": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "source": {
+                        "enum": [
+                          "jumping",
+                          "jumping-orange",
+                          "jumping-grey",
+                          "jumping-red",
+                          "jumping-peacock",
+                          "jumping-green"
+                        ]
+                      },
+                      "colors": {
+                        "$ref": "#/$defs/nativeColors-jumping"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "properties": {
+            "base": {
+              "const": "mainecoon"
+            },
+            "coats": {
+              "type": "array",
+              "items": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "source": {
+                        "enum": [
+                          "mainecoon",
+                          "mainecoon-silver",
+                          "mainecoon-red"
+                        ]
+                      },
+                      "colors": {
+                        "$ref": "#/$defs/nativeColors-mainecoon"
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "source": {
+                        "enum": [
+                          "mainecoon-smoke",
+                          "mainecoon-blue"
+                        ]
+                      },
+                      "colors": {
+                        "$ref": "#/$defs/nativeColors-mainecoon-smoke"
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "source": {
+                        "enum": [
+                          "mainecoon-white"
+                        ]
+                      },
+                      "colors": {
+                        "$ref": "#/$defs/nativeColors-mainecoon-white"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "properties": {
+            "base": {
+              "const": "mouse"
+            },
+            "coats": {
+              "type": "array",
+              "items": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "source": {
+                        "enum": [
+                          "mouse",
+                          "mouse-brown",
+                          "mouse-black",
+                          "mouse-champagne",
+                          "mouse-fawn"
+                        ]
+                      },
+                      "colors": {
+                        "$ref": "#/$defs/nativeColors-mouse"
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "source": {
+                        "enum": [
+                          "mouse-white"
+                        ]
+                      },
+                      "colors": {
+                        "$ref": "#/$defs/nativeColors-mouse-white"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "properties": {
+            "base": {
+              "const": "pug"
+            },
+            "coats": {
+              "type": "array",
+              "items": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "source": {
+                        "enum": [
+                          "pug",
+                          "pug-black",
+                          "pug-apricot",
+                          "pug-silver",
+                          "pug-chocolate"
+                        ]
+                      },
+                      "colors": {
+                        "$ref": "#/$defs/nativeColors-dachshund"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "properties": {
+            "base": {
+              "const": "rabbit"
+            },
+            "coats": {
+              "type": "array",
+              "items": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "source": {
+                        "enum": [
+                          "rabbit",
+                          "rabbit-brown",
+                          "rabbit-black",
+                          "rabbit-cream"
+                        ]
+                      },
+                      "colors": {
+                        "$ref": "#/$defs/nativeColors-rabbit"
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "source": {
+                        "enum": [
+                          "rabbit-white"
+                        ]
+                      },
+                      "colors": {
+                        "$ref": "#/$defs/nativeColors-rabbit-white"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "properties": {
+            "base": {
+              "const": "redpanda"
+            },
+            "coats": {
+              "type": "array",
+              "items": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "source": {
+                        "enum": [
+                          "redpanda"
+                        ]
+                      },
+                      "colors": {
+                        "$ref": "#/$defs/nativeColors-redpanda"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "properties": {
+            "base": {
+              "const": "siamese"
+            },
+            "coats": {
+              "type": "array",
+              "items": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "source": {
+                        "enum": [
+                          "siamese",
+                          "siamese-blue",
+                          "siamese-chocolate",
+                          "siamese-lilac",
+                          "siamese-red"
+                        ]
+                      },
+                      "colors": {
+                        "$ref": "#/$defs/nativeColors-siamese"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "properties": {
+            "base": {
+              "const": "tarantula"
+            },
+            "coats": {
+              "type": "array",
+              "items": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "source": {
+                        "enum": [
+                          "tarantula"
+                        ]
+                      },
+                      "colors": {
+                        "$ref": "#/$defs/nativeColors-tarantula"
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "source": {
+                        "enum": [
+                          "tarantula-blue",
+                          "tarantula-rose"
+                        ]
+                      },
+                      "colors": {
+                        "$ref": "#/$defs/nativeColors-tarantula-blue"
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "source": {
+                        "enum": [
+                          "tarantula-gold"
+                        ]
+                      },
+                      "colors": {
+                        "$ref": "#/$defs/nativeColors-tarantula-gold"
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "source": {
+                        "enum": [
+                          "tarantula-pink"
+                        ]
+                      },
+                      "colors": {
+                        "$ref": "#/$defs/nativeColors-tarantula-pink"
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "source": {
+                        "enum": [
+                          "tarantula-green"
+                        ]
+                      },
+                      "colors": {
+                        "$ref": "#/$defs/nativeColors-tarantula-green"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "properties": {
+            "base": {
+              "const": "widow"
+            },
+            "coats": {
+              "type": "array",
+              "items": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "source": {
+                        "enum": [
+                          "widow",
+                          "widow-brown",
+                          "widow-plum"
+                        ]
+                      },
+                      "colors": {
+                        "$ref": "#/$defs/nativeColors-widow"
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "source": {
+                        "enum": [
+                          "widow-red"
+                        ]
+                      },
+                      "colors": {
+                        "$ref": "#/$defs/nativeColors-widow-red"
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "source": {
+                        "enum": [
+                          "widow-white"
+                        ]
+                      },
+                      "colors": {
+                        "$ref": "#/$defs/nativeColors-widow-white"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "format": {
+          "const": "meow.pet"
+        },
+        "schema": {
+          "const": 2
+        },
+        "revision": {
+          "const": 3
+        },
+        "template": {
+          "const": "studio"
+        },
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "$ref": "#/$defs/name"
+        },
+        "coats": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 16,
+          "items": {
+            "$ref": "#/$defs/studioCoat"
+          },
+          "uniqueItems": true,
+          "description": "Use a unique ID for each coat. Run SDK validation to catch duplicate IDs with different colours."
+        },
+        "group": {
+          "const": "Wild"
+        },
+        "word": {
+          "const": "MEOW"
+        },
+        "scale": {
+          "$ref": "#/$defs/scale"
+        },
+        "head": {
+          "$ref": "#/$defs/scale"
+        },
+        "headPull": {
+          "$ref": "#/$defs/scale"
+        },
+        "badge": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "prefixItems": [
+            {
+              "$ref": "#/$defs/distance"
+            },
+            {
+              "$ref": "#/$defs/distance"
+            },
+            {
+              "$ref": "#/$defs/scale"
+            }
+          ],
+          "items": false
+        },
+        "earRadius": {
+          "$ref": "#/$defs/radius"
+        },
+        "earMelt": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 8
+        },
+        "dim": {
+          "$ref": "#/$defs/dim"
+        },
+        "body": {
+          "$ref": "#/$defs/body"
+        },
+        "baseMuzzle": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 6,
+          "items": {
+            "$ref": "#/$defs/ellipsoid"
+          }
+        },
+        "cheekFluff": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 1,
+          "items": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 4,
+            "items": {
+              "$ref": "#/$defs/ellipsoid"
+            }
+          }
+        },
+        "mask": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "prefixItems": [
+              {
+                "$ref": "#/$defs/point"
+              },
+              {
+                "$ref": "#/$defs/arc"
+              }
+            ],
+            "items": false
+          }
+        },
+        "tailRings": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 10,
+          "items": {
+            "type": "number",
+            "minimum": 0,
+            "exclusiveMaximum": 11
+          }
+        },
+        "tailTipSegments": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 11
+        },
+        "print": {
+          "$ref": "#/$defs/print"
+        },
+        "motion": {
+          "$ref": "#/$defs/motion"
+        },
+        "species": {
+          "$ref": "#/$defs/id"
+        },
+        "voice": {
+          "type": "string",
+          "enum": [
+            "cat",
+            "soft"
+          ]
+        },
+        "shape": {
+          "$ref": "#/$defs/studioShape"
+        },
+        "patterns": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 160,
+          "items": {
+            "$ref": "#/$defs/studioPattern"
+          }
+        }
+      },
+      "required": [
+        "format",
+        "schema",
+        "revision",
+        "template",
+        "id",
+        "name",
+        "coats",
+        "group",
+        "word",
+        "scale",
+        "head",
+        "headPull",
+        "badge",
+        "earRadius",
+        "earMelt",
+        "dim",
+        "body",
+        "baseMuzzle",
+        "cheekFluff",
+        "mask",
+        "tailRings",
+        "tailTipSegments",
+        "print",
+        "motion",
+        "species",
+        "voice",
+        "shape",
+        "patterns"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "format": {
+          "const": "meow.pet"
+        },
+        "schema": {
+          "const": 2
+        },
+        "revision": {
+          "const": 3
+        },
+        "template": {
+          "const": "articulated"
+        },
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "$ref": "#/$defs/name"
+        },
+        "species": {
+          "$ref": "#/$defs/id"
+        },
+        "rig": {
+          "enum": [
+            "penguin",
+            "elephant"
+          ]
+        },
+        "scale": {
+          "type": "number",
+          "minimum": 0.6,
+          "maximum": 1.35
+        },
+        "face": {
+          "type": "object",
+          "properties": {
+            "eyeAz": {
+              "type": "number",
+              "minimum": 0.24,
+              "maximum": 0.95
+            },
+            "eyeEl": {
+              "type": "number",
+              "minimum": -0.28,
+              "maximum": 0.38
+            },
+            "eyeR": {
+              "type": "number",
+              "minimum": 3,
+              "maximum": 8
+            }
+          },
+          "required": [
+            "eyeAz",
+            "eyeEl",
+            "eyeR"
+          ],
+          "additionalProperties": false
+        },
+        "coats": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/jointCoat"
+          },
+          "minItems": 1,
+          "maxItems": 16
+        },
+        "bones": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/joint"
+          },
+          "minItems": 3,
+          "maxItems": 42
+        },
+        "tracks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/jointTrack"
+          },
+          "minItems": 3,
+          "maxItems": 160
+        }
+      },
+      "required": [
+        "format",
+        "schema",
+        "revision",
+        "template",
+        "id",
+        "name",
+        "species",
+        "rig",
+        "scale",
+        "face",
+        "coats",
+        "bones",
+        "tracks"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "format": {
+          "const": "meow.pet"
+        },
+        "schema": {
+          "const": 2
+        },
+        "revision": {
+          "const": 3
+        },
+        "template": {
+          "const": "longhair"
+        },
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "$ref": "#/$defs/name"
+        },
+        "scale": {
+          "type": "number",
+          "minimum": 0.88,
+          "maximum": 1.12
+        },
+        "shape": {
+          "$ref": "#/$defs/longhairShape"
+        },
+        "motion": {
+          "type": "object",
+          "properties": {
+            "bounce": {
+              "type": "number",
+              "minimum": 0.85,
+              "maximum": 1.15
+            },
+            "tilt": {
+              "type": "number",
+              "minimum": 0.85,
+              "maximum": 1.15
+            }
+          },
+          "required": [
+            "bounce",
+            "tilt"
+          ],
+          "additionalProperties": false
+        },
+        "coats": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 16,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/longhairCoat"
+          }
+        }
+      },
+      "required": [
+        "format",
+        "schema",
+        "revision",
+        "template",
+        "id",
+        "name",
+        "scale",
+        "shape",
+        "motion",
+        "coats"
+      ],
+      "additionalProperties": false,
+      "description": "Requires Meow 1.1.1 (Build 11) or Longhair Test (Build 10). Use the Maine Coon gait and integrated coat. tailDrop is in degrees. Each coat needs a distinct ID and nine colour fields."
+    },
+    {
+      "type": "object",
+      "properties": {
+        "format": {
+          "const": "meow.pet"
+        },
+        "schema": {
+          "const": 2
+        },
+        "revision": {
+          "const": 4
+        },
+        "template": {
+          "const": "portable"
+        },
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "$ref": "#/$defs/portableName"
+        },
+        "scale": {
+          "type": "number",
+          "minimum": 0.2,
+          "maximum": 2
+        },
+        "skeleton": {
+          "$ref": "#/$defs/portableSkeleton"
+        },
+        "geometry": {
+          "$ref": "#/$defs/portableGeometry"
+        },
+        "animation": {
+          "$ref": "#/$defs/portableAnimation"
+        },
+        "effects": {
+          "$ref": "#/$defs/portableEffects"
+        },
+        "style": {
+          "$ref": "#/$defs/portableStyle"
+        },
+        "sounds": {
+          "$ref": "#/$defs/portableSounds"
+        },
+        "coats": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 8,
+          "items": {
+            "$ref": "#/$defs/portableCoat"
+          }
+        }
+      },
+      "required": [
+        "format",
+        "schema",
+        "revision",
+        "template",
+        "id",
+        "name",
+        "scale",
+        "skeleton",
+        "geometry",
+        "animation",
+        "effects",
+        "style",
+        "sounds",
+        "coats"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "format": {
+          "const": "meow.pet"
+        },
+        "schema": {
+          "const": 2
+        },
+        "revision": {
+          "const": 5
+        },
+        "template": {
+          "const": "hybrid"
+        },
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "$ref": "#/$defs/portableName"
+        },
+        "scale": {
+          "type": "number",
+          "minimum": 0.2,
+          "maximum": 2
+        },
+        "skeleton": {
+          "$ref": "#/$defs/portableSkeleton"
+        },
+        "geometry": {
+          "$ref": "#/$defs/hybridGeometry"
+        },
+        "animation": {
+          "$ref": "#/$defs/hybridAnimation"
+        },
+        "effects": {
+          "$ref": "#/$defs/portableEffects"
+        },
+        "style": {
+          "$ref": "#/$defs/portableStyle"
+        },
+        "sounds": {
+          "$ref": "#/$defs/portableSounds"
+        },
+        "coats": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 8,
+          "items": {
+            "$ref": "#/$defs/portableCoat"
+          }
+        },
+        "plugins": {
+          "$ref": "#/$defs/hybridPlugins"
+        }
+      },
+      "required": [
+        "format",
+        "schema",
+        "revision",
+        "template",
+        "id",
+        "name",
+        "scale",
+        "skeleton",
+        "geometry",
+        "animation",
+        "effects",
+        "style",
+        "sounds",
+        "coats",
+        "plugins"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}
