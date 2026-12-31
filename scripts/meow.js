@@ -40,9 +40,9 @@ function read(file,limit=16777215) {
 }
 
 function requireBuild(identity) {
-  check(identity.sdk===6 && identity.version==='1.0.0' && identity.build===20 &&
+  check(identity.sdk===6 && identity.version==='1.0.0' && identity.build===1 &&
     identity.petFormat==='1.0' && identity.importRoundTrip===true,
-    'Select Meow 1.0.0 Build 20 with SDK 6 and Pet Format 1.0.')
+    'Select Meow 1.0.0 Build 1 with SDK 6 and Pet Format 1.0.')
 }
 
 function connect(exe) {
@@ -180,7 +180,7 @@ async function main([flag,exe,action,...args]) {
     ['checklist','begin-motion'].includes(action) && args.length===1, usage)
   const folder = args[verify?2:0]
   const {report,review} = readReport(app,folder)
-  const expected = checklist(report,review,'20/6')
+  const expected = checklist(report,review,'1/6')
   const record = path.join(folder,'self-check.json')
   if (verify) {
     const pet = read(args[0],131072)

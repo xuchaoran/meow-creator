@@ -1,6 +1,6 @@
 # SDK 6 · Native style samples
 
-Meow 1.0.0 (Build 20) measured 24 unedited templates across 82 coats in WebKit. The 2,624 samples cover idle and walk at one phase per action, eight directions, flat colour at 0.64× and lighting at 1.28×. No sticker outline or ground shadow was included. These samples complement the [earlier full motion study](benchmarks.md).
+Meow 1.0.0 (Build 1) uses reference measurements of 24 unedited templates across 82 coats in WebKit. The 2,624 samples cover idle and walk at one phase per action, eight directions, flat colour at 0.64× and lighting at 1.28×. No sticker outline or ground shadow was included. These samples complement the [earlier full motion study](benchmarks.md).
 
 Use this table to compare a design with a close anatomical reference at desktop scale. Each entry is the median across directions in flat colour. Area counts foreground pixels. Fill describes the fraction of the bounding rectangle covered by the animal. Contrast measures luma variation. Edges count strong internal transitions relative to sampled interior pixels. The first five measurements describe idle. The final column gives a second pose for comparison.
 

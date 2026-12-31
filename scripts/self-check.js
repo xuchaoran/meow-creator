@@ -70,7 +70,7 @@ function checklist(report, review, selected) {
     (report.version === '1.5.0' && report.build === 19) ||
     (report.version === '1.3.0' && [17,18].includes(report.build)))
   const sdk6 = report.sdk === 6 && report.petFormat === '1.0' && (
-    (report.version === '1.0.0' && report.build === 20) ||
+    (report.version === '1.0.0' && report.build === 1) ||
     (report.version === '1.5.0' && report.build === 19))
   // The SDK reports the starter key. In Format 1.0 both portable starters
   // have template "portable" in the file. Only "hybrid" uses plug-ins.

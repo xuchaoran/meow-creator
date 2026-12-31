@@ -6,7 +6,7 @@ Tell your local AI assistant what your desktop pet should look like. Review it m
 
 ## Get started
 
-1. Install Meow and open a desktop session. Meow 1.0.0 (Build 20) includes Creator SDK 6.
+1. Install Meow and open a desktop session. Meow 1.0.0 (Build 1) includes Creator SDK 6.
 2. Paste this message into an assistant that can install a Skill and run commands on this computer.
 
 > Install the meow-creator Skill from https://github.com/xuchaoran/meow-creator and use it with my installed Meow app. Make a salt-and-pepper Schnauzer named Tobby with a silver-white beard. Keep Meow’s rounded style. Show me a walking and turning preview first. Check the artwork, movement and every frame before delivering the .meow file.
