@@ -1,4 +1,4 @@
-// Optional SDK 6 entry point for Node. JXA and Node share the same review rules.
+// Optional SDK 6 and 7 entry point for Node. JXA and Node share the same review rules.
 // Use only a trusted local executable and the previews it generated.
 'use strict'
 const fs = require('node:fs')
@@ -40,9 +40,10 @@ function read(file,limit=16777215) {
 }
 
 function requireBuild(identity) {
-  check(identity.sdk===6 && identity.version==='1.0.0' && identity.build===1 &&
+  check(((identity.version==='1.0.0' && identity.sdk===6 && identity.build===1) ||
+         (identity.version==='1.1.0' && identity.sdk===7 && identity.build===2)) &&
     identity.petFormat==='1.0' && identity.importRoundTrip===true,
-    'Select Meow 1.0.0 Build 1 with SDK 6 and Pet Format 1.0.')
+    'Select Meow 1.1.0 Build 2 with SDK 7 or Meow 1.0.0 Build 1 with SDK 6 and Pet Format 1.0.')
 }
 
 function connect(exe) {
@@ -63,7 +64,16 @@ function connect(exe) {
   const result = invoke('validate',sample)
   requireBuild(result)
   check(result.template==='hybrid' && result.sha256===sha(raw),'Mismatched Creator starter.')
-  return {root,sdk,invoke}
+  if (result.sdk===7) {
+    for (const key of ['shiba','stoat','knitscarf','bandana','heroscarf']) {
+      const companion = parse(read(path.join(sdk,'templates',key+'.json'),131072))
+      check(companion.format==='meow.pet' && companion.version==='1.0' &&
+        companion.template==='companion' && companion.model===key,'Mismatched companion starter.')
+    }
+    for (const name of ['companion.js','companion-models.js','companion-motion.js'])
+      regular(path.join(root,'web','lib',name))
+  }
+  return {root,sdk,invoke,selected:result.build+'/'+result.sdk}
 }
 
 function readReport(app,dir) {
@@ -71,6 +81,7 @@ function readReport(app,dir) {
   const raw = read(path.join(dir,'report.json'))
   const report = parse(raw)
   requireBuild(report)
+  check(report.build+'/'+report.sdk===app.selected,'Audit this pet again with the selected app and SDK.')
   const review = parse(read(path.join(dir,'review.json')))
   const page = read(path.join(dir,'index.html'))
   check(report.passed===true && /^[a-f0-9]{64}$/.test(report.sha256) &&
@@ -180,7 +191,7 @@ async function main([flag,exe,action,...args]) {
     ['checklist','begin-motion'].includes(action) && args.length===1, usage)
   const folder = args[verify?2:0]
   const {report,review} = readReport(app,folder)
-  const expected = checklist(report,review,'1/6')
+  const expected = checklist(report,review,app.selected)
   const record = path.join(folder,'self-check.json')
   if (verify) {
     const pet = read(args[0],131072)

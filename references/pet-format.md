@@ -1,10 +1,14 @@
 # Meow Pet Format 1.0
 
-SDK 6 将角色保存为一个 UTF-8 JSON 文件，扩展名为 `.meow`，最大 131072 字节。所有模板共用 `"format":"meow.pet"` 和 `"version":"1.0"`，省略 `schema`、`revision`。版本号是字符串。角色与配色均使用简短英文名。以 [JSON Schema](meow.schema.json) 辅助编辑，最终以同一套 SDK 的 `validate`、导出结果和实际检查为准。
+SDK 6 和 SDK 7 将角色保存为一个 UTF-8 JSON 文件，扩展名为 `.meow`，最大 131072 字节。所有模板共用 `"format":"meow.pet"` 和 `"version":"1.0"`，省略 `schema`、`revision`。版本号是字符串。角色与配色均使用简短英文名。以 [JSON Schema](meow.schema.json) 辅助编辑，最终以同一套 SDK 的 `validate`、导出结果和实际检查为准。
 
-## 模板与兼容
+## SDK 7 新增模板
 
-`new KEY` 的 KEY 表示起始设计。文件内的 `template` 决定结构和绘制方式。SDK 6 的 `new`、`new --from` 和 `export` 均生成 1.0。已有 R3、R4、R5 文件可直接打开，读取时只在内存中适配。文件格式与 App 版本独立，旧版 Meow 1.5.0 的 SDK 5 不能打开 1.0。请按[离线工作流](workflow.md)选择 Meow 1.0.0（构建 1），确认 `validate` 输出 `sdk` 等于 6，`petFormat` 等于字符串 `1.0`。
+Meow 1.1.0（构建 2、SDK 7）提供 [companion 模板](companion.md)。使用同版 SDK 生成和验收。文件仍为格式 1.0，旧版 Meow 1.0.0（构建 1） 缺少该模板，无法导入。每个模型只接受对应的配色键、色值、声音预设和有限的体型缩放。不允许向包内写入绘制脚本。
+
+## 正式版模板与兼容
+
+`new KEY` 的 KEY 表示起始设计。文件内的 `template` 决定结构和绘制方式。SDK 6 和 SDK 7 的 `new`、`new --from` 和 `export` 均生成 1.0。已有 R3、R4、R5 文件可直接打开，读取时只在内存中适配。文件格式与 App 版本独立，旧版 Meow 1.5.0 的 SDK 5 不能打开 1.0。请按[离线工作流](workflow.md)选择 Meow 1.1.0（构建 2，SDK 7）或 Meow 1.0.0（构建 1，SDK 6），确认 `validate` 输出的 `sdk` 与选择的版本匹配，`petFormat` 等于字符串 `1.0`。
 
 | 旧文件 | 1.0 文件 | 必须保持 |
 |---|---|---|
@@ -18,6 +22,7 @@ SDK 6 将角色保存为一个 UTF-8 JSON 文件，扩展名为 `.meow`，最大
 
 | 原型 | 定位 | 主要可编辑项 |
 |---|---|---|
+| [shiba、stoat、knitscarf、bandana、heroscarf](companion.md) | SDK 7 的伴侣原型 | 独立配色、顺序、体量和英文显示名 |
 | [hybrid](hybrid.md) | `portable` 加上受限插件 | 绘制、动作和特效函数与局部画笔 |
 | [portable](portable.md) | 随包携带的角色定义，使用纯数据 | [关节](portable-joints.md)、[造型](portable-geometry.md)、[动作](portable-motion.md)、特效、配色和叫声 |
 | [penguin、elephant](articulated.md) | 独立骨架 | 自定义父子关节、分层色区、逐动作曲线与步态 |
@@ -38,7 +43,7 @@ SDK 6 将角色保存为一个 UTF-8 JSON 文件，扩展名为 `.meow`，最大
 - `portable` 的角色名及配色名限 1–40 个 ASCII 字母、数字、空格、英文句点和连字符，以字母或数字开头。每个角色有 1–8 套配色，首套为默认。详情见 [Portable](portable.md)。
 - 原生和专用模板的 `name` 为去除两端空白的 1–32 个字符，最多 128 字节。避免控制字符、单双引号、尖括号和 &。每个角色的 `coats` 有 1–16 个不同 ID 的配色，首项为默认配色。雪纳瑞的配色名支持 &。
 - 颜色采用 `#RRGGBB`。不允许重复键、尾随逗号、额外字段、非有限数值、路径或任意脚本。仅 `portable` 可在 `plugins.modules` 声明[受限函数](hybrid.md#supported-javascript-subset)。禁止把包内源码交给其他脚本引擎运行。App 统一处理相机、投影、遮挡、输入和播放。独立角色文件可定义骨架、造型、光照参数、动作、特效与叫声。编辑时可读性优先，导出前将独立角色压为单行 JSON 并检查 131072 字节限制。
-- 分发时标明目标版本与所需 SDK。以下兼容性仅适用于旧格式文件。Meow 1.5.0（Build 19）和 1.3.0（Build 18）均使用 SDK 5，支持 R5，也兼容 R3 和 R4。Meow 1.2.0（Build 16、SDK 4）可导入 R4 和 R3。旧版 1.1.4、1.1.3、1.1.2、1.1.1 和 1.1.0 无法导入 R4。Meow 1.1.4（Build 14）、1.1.3（Build 13）和 1.1.2（Build 12）均支持全部 22 个 R3 模板，包括 `longhair`。Build 9 只支持原有 21 个模板。Build 11 和手动指定的 Longhair Test Build 10 可预览长毛猫，但趴下时可能丢失白色区域。若用这两个构建制作了长毛猫，须在 SDK 6 正式版或旧版 Build 19、18、16、14、13 或 12 重新导出和验收。推荐用 Build 1，检查耳根和头顶光照及侧身转向背面时胸口、肩膀和身体两侧的毛色。制作、预览、验收和导入请使用同一构建。1.0.2 不支持 native、studio、articulated 或 longhair 模板。
+- 分发时标明目标版本与所需 SDK。以下兼容性仅适用于旧格式文件。Meow 1.5.0（Build 19）和 1.3.0（Build 18）均使用 SDK 5，支持 R5，也兼容 R3 和 R4。Meow 1.2.0（Build 16、SDK 4）可导入 R4 和 R3。旧版 1.1.4、1.1.3、1.1.2、1.1.1 和 1.1.0（构建 9、10）无法导入 R4。Meow 1.1.4（Build 14）、1.1.3（Build 13）和 1.1.2（Build 12）均支持全部 22 个 R3 模板，包括 `longhair`。Build 9 只支持原有 21 个模板。Build 11 和手动指定的 Longhair Test Build 10 可预览长毛猫，但趴下时可能丢失白色区域。若用这两个构建制作了长毛猫，须在 SDK 7、SDK 6 正式版或旧版 Build 19、18、16、14、13 或 12 重新导出和验收。推荐用 Build 2，检查耳根和头顶光照及侧身转向背面时胸口、肩膀和身体两侧的毛色。制作、预览、验收和导入请使用同一构建。1.0.2 不支持 native、studio、articulated 或 longhair 模板。
 
 ## 长毛家猫
 

@@ -1,6 +1,6 @@
 # SDK 3 · Studio 猫科造型与体表绘制
 
-在[已选定的 App](workflow.md) 中运行 `scripts/meow new studio --id example --name Example --out draft.json`。用生成的草稿开始设计。SDK 6 的结构以刚生成的 `draft.json` 为准。默认不含任何图案。使用现有猫科动作求解器和相机，独立定义新体积、花纹、表情、步幅起伏、声音选择。无需先安装其他角色。Studio 使用猫科骨架。需要另一类关节结构时，按[文件规范](pet-format.md)选择对应模板。Studio 角色文件只包含数据，不能执行脚本或载入外部贴图、音频。强制字段和上下限以 [JSON Schema](meow.schema.json) 和 `validate` 为准。
+在[已选定的 App](workflow.md) 中运行 `scripts/meow new studio --id example --name Example --out draft.json`。用生成的草稿开始设计。SDK 6 和 SDK 7 的结构以刚生成的 `draft.json` 为准。默认不含任何图案。使用现有猫科动作求解器和相机，独立定义新体积、花纹、表情、步幅起伏、声音选择。无需先安装其他角色。Studio 使用猫科骨架。需要另一类关节结构时，按[文件规范](pet-format.md)选择对应模板。Studio 角色文件只包含数据，不能执行脚本或载入外部贴图、音频。强制字段和上下限以 [JSON Schema](meow.schema.json) 和 `validate` 为准。
 
 ## 体积和表情
 

@@ -1,4 +1,4 @@
 interface:
   display_name: "Meow Creator"
   short_description: "Design, migrate and review Meow Pet Format 1.0 pets"
-  default_prompt: "Use $meow-creator with the matching local Meow SDK to design a pet from my description, photo or .meow file. Use SDK 6 for Pet Format 1.0. Preserve any original. Match Meow’s native style, reject visible seams, and check motion, every frame, audio and any plug-ins before delivery."
+  default_prompt: "Use $meow-creator with the matching local Meow SDK to design a pet from my description, photo or .meow file. Use Creator SDK 7 for companions. Preserve SDK 6 compatibility for existing templates. Preserve any original. Match Meow’s native style, reject visible seams, and check motion, every frame, audio and any plug-ins before delivery."

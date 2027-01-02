@@ -1,10 +1,10 @@
 # 离线工作流
 
-## 选择 SDK
+## 选择正式版 SDK
 
-Meow Pet Format 1.0 需要 SDK 6。Meow 1.0.0（构建 1）内置 SDK 6。早期的 R3 版使用相同版本号和构建号，缺少 SDK 6。请通过模板和验证结果区分这两个版本。选择已安装的正式版后，先确认 `list` 提供所需模板，再用 `validate` 确认 `sdk` 为 6 且 `petFormat` 为字符串 `1.0`。这表示内存中使用的格式。验证旧文件不会自动改写原件。新文件和导出文件使用 [1.0 结构](pet-format.md)。
+Meow 1.1.0（构建 2）内置 SDK 7，支持全部模板，包括五个 [companion 原型](companion.md)。Meow 1.0.0（构建 1）内置 SDK 6，支持此前的模板。早期的 R3 版可能使用相同版本号。先运行 `list` 确认所需模板，使用 `new` 生成草稿，再用 `validate` 核对 `version`、`build` 与 `sdk` 的组合。两版均须返回 `petFormat="1.0"` 和 `importRoundTrip=true`。验证旧文件时仅在内存中转换。新文件和导出文件使用 [1.0 结构](pet-format.md)。
 
-macOS 和 Windows 版 SDK 6 共用角色定义。传递 `.meow` 文件即可。两边的个人角色库独立。验收报告只用于生成它的那套 App、SDK、文件和渲染环境。不要跨平台照搬报告或审批结论。预览网页含角色数据，请妥善保管。
+macOS 和 Windows 使用相同的角色定义。传递 `.meow` 文件前，请确认接收方的 SDK 支持相应模板。两边的个人角色库独立。验收报告只用于生成它的那套 App、SDK、文件和渲染环境。不要跨平台照搬报告或审批结论。预览网页含角色数据，请妥善保管。
 
 ### Windows
 
@@ -49,13 +49,13 @@ node $tool --exe $exe verify-delivery Willow.meow --report Review
 
 ### macOS
 
-使用 macOS 14 或以上版本并登录图形桌面。默认自动选择 Meow 1.0.0（构建 1）。如果安装在其他位置，可先执行 `export MEOW_APP="/path/to/Meow.app"`，替换为可信 App 的完整路径。也可以在每次调用中显式使用 `--app`。自动选择只接受正式版应用标识。相同的构建 19 优先选择 SDK 6。独立测试版必须手动指定。
+使用 macOS 14 或以上版本并登录图形桌面。默认自动选择 Meow 1.1.0（构建 2）。如果安装在其他位置，可先执行 `export MEOW_APP="/path/to/Meow.app"`，替换为可信 App 的完整路径。也可以在每次调用中显式使用 `--app`。自动选择只接受正式版应用标识。相同的构建 19 优先选择 SDK 6。独立测试版必须手动指定。
 
-使用旧版时，Meow 1.5.0（构建 19）或 1.3.0（构建 18）内置 SDK 5，支持 R3、R4 和 R5。Meow 1.2.0（构建 16，SDK 4）支持 R3 和 R4。1.1.x 仅支持 R3。请从目标 App 自带的 `new` 开始，保留生成的文件头。新角色请先看[独立造型](studio.md)、[骨架与动作](articulated.md)和[物种辨识](identity.md)。
+使用旧版时，Meow 1.5.0（构建 19）或 1.3.0（构建 18）内置 SDK 5，支持 R3、R4 和 R5。Meow 1.2.0（构建 16，SDK 4）支持 R3 和 R4。旧版 1.1.x（构建 9–14）仅支持 R3。请从目标 App 自带的 `new` 开始，保留生成的文件头。新角色请先看[独立造型](studio.md)、[骨架与动作](articulated.md)和[物种辨识](identity.md)。
 
 App 内置渲染器、校验器和模板。[模板目录](../assets/catalog.json)列出模板名称、编号、分组、类型与配色数量。先用 `list` 核对实际可用的模板，再用 `new` 从本机 Meow 生成所选角色的完整 JSON。取得 App 和 Skill 后，无需访问开发仓库或安装额外的运行环境。
 
-Skill 在 `/Applications`、`~/Applications` 和 Skill 文件夹旁查找应用，优先选择使用 SDK 6 的构建 1，其次按 19、18、16、14、13、12、11、9 的顺序选择。构建 10、17 以及独立的 SDK 6 测试版需显式指定。构建 9 不支持[长毛家猫](longhair.md)。构建 10 和 11 可预览长毛猫，但趴下时可能丢失白色区域。长毛猫接受 SDK 6 正式版及旧构建 12、13、14、16、17、18、19 的交付报告。建议用 SDK 6 正式版 检查侧身转到背面时的胸毛、肩膀、体侧与袜色，同时检查快速反向时耳根和头顶的亮度。命令前的 `--app` 优先于环境变量 `MEOW_APP`，两者均可指定可信 App 的完整路径。制作、预览、验收和导入请使用同一版本。更换构建后请重新生成报告。
+Skill 在 `/Applications`、`~/Applications` 和 Skill 文件夹旁查找应用，优先选择使用 SDK 7 的构建 2，然后选择使用 SDK 6 的构建 1，再按 19、18、16、14、13、12、11、9 的顺序选择。构建 10、17 以及独立的 SDK 6 测试版需显式指定。构建 9 不支持[长毛家猫](longhair.md)。构建 10 和 11 可预览长毛猫，但趴下时可能丢失白色区域。长毛猫接受 SDK 7、SDK 6 正式版及旧构建 12、13、14、16、17、18、19 的交付报告。建议用 SDK 7 正式版检查侧身转到背面时的胸毛、肩膀、体侧与袜色，同时检查快速反向时耳根和头顶的亮度。命令前的 `--app` 优先于环境变量 `MEOW_APP`，两者均可指定可信 App 的完整路径。制作、预览、验收和导入请使用同一版本。更换构建后请重新生成报告。
 
 以下示例从包含 `SKILL.md` 的目录开始，在单独的临时目录里生成项目。完成后将作品保存到自己的项目文件夹。每次尝试使用新的输出路径。
 
@@ -86,7 +86,7 @@ done
 
 ## 交付条件
 
-带插件的角色请用 `new hybrid` 或从相应源文件用 `new --from` 创建草稿。SDK 6 使用 `template=portable` 并保留 `plugins`。报告中的起始设计名称仍为 `hybrid`。全套形体、运动、逐帧和 5 项独立检查均适用，还需按[插件验收](hybrid.md#verify-active-modules)核对每个模块的触发与可见结果，并在 `pluginReview` 逐条记录。正式版 v1.2.0 无法导入 R5。
+带插件的角色请用 `new hybrid` 或从相应源文件用 `new --from` 创建草稿。SDK 6 和 SDK 7 使用 `template=portable` 并保留 `plugins`。报告中的起始设计名称仍为 `hybrid`。全套形体、运动、逐帧和 5 项独立检查均适用，还需按[插件验收](hybrid.md#verify-active-modules)核对每个模块的触发与可见结果，并在 `pluginReview` 逐条记录。正式版 v1.2.0 无法导入 R5。
 
 纯数据独立角色请先按[独立角色工作流](portable.md)选择目标 SDK，用 `new portable` 或 `new --from` 创建草稿，并在最终验收前补齐 [5 项独立检查](portable.md#document-portable-checks)。
 
@@ -101,7 +101,7 @@ done
 3. 逐帧查看 15 个动作各 8 向及连续转向、快速反向，在每个 `sequences[name].colourObservation` 里分别描述 `flat` 和 `lit` 下的表现。追踪同一部位遮挡前后是否恢复原色，检查各动作首尾。身体仍露在外面却突然变色、斑纹移位或左右互换，哪怕只有一帧也要退回。
 4. 在 `colourContinuity.occlusion` 记录遮挡和重新露出的过程，在 `transitions` 记录动作衔接、转向和折返的证据。四项观察必须各有依据。仅在全部通过后将 `colourContinuity.decision` 从 `pending` 改为 `pass`。
 
-最后运行 `"$M" verify-delivery Pebble.meow --report Review`。只有实际自检、独立验收和命令校验全部通过，才交付本次核验的文件。任何漏帧、未解决的异常、缺失证据或失败都会阻止交付。修改后使用新目录全量重检。若受阻，告知未完成项，保留内部候选文件，不让用户代检。checklist、begin-motion 和 verify-delivery 由 Skill 提供。macOS 可使用 `scripts/meow`。Windows 和 macOS 上的 SDK 6 也可使用 `node scripts/meow.js --exe <绝对路径>`。macOS 的可执行文件路径以 `/Contents/MacOS/Meow` 结尾。
+最后运行 `"$M" verify-delivery Pebble.meow --report Review`。只有实际自检、独立验收和命令校验全部通过，才交付本次核验的文件。任何漏帧、未解决的异常、缺失证据或失败都会阻止交付。修改后使用新目录全量重检。若受阻，告知未完成项，保留内部候选文件，不让用户代检。checklist、begin-motion 和 verify-delivery 由 Skill 提供。macOS 可使用 `scripts/meow`。Windows 和 macOS 上的 SDK 6 和 SDK 7 也可使用 `node scripts/meow.js --exe <绝对路径>`。macOS 的可执行文件路径以 `/Contents/MacOS/Meow` 结尾。
 
 ## 分级检查
 
@@ -111,7 +111,7 @@ done
 | preview | 交互预览、缩略图、控制器模拟、首配色的 480 组抽样对照 |
 | audit | 以上项目和首配色 3312 帧、所有预设的抽样对照、连续转向与折返 |
 | audit --all-coats | 每套配色完整检查 3312 帧，保留全套抽检 |
-| export | 对即将写出的字节执行审查，通过后写入新文件。SDK 6 将旧包转为 1.0 后再校验和计算摘要。支持 --all-coats |
+| export | 对即将写出的字节执行审查，通过后写入新文件。SDK 6 和 SDK 7 将旧包转为 1.0 后再校验和计算摘要。支持 --all-coats |
 | review | 按[视觉验收说明](identity.md)检查全量报告对应的独立验收记录。仍待确认的测试稿不能通过 |
 | begin-motion | 只在所有配色静态验收通过后创建空白逐帧表，拒绝重置 |
 | checklist | 创建待填写的自检表，已有记录不会被覆盖 |
@@ -127,6 +127,6 @@ done
 
 - coverage 列出实际覆盖量。unchangedStarter 表示除角色 ID 和名称外，结构与默认模板相同。此时被抽样的全部 RGBA 应一致。不同设计用 comparisons 中的 minIoU、面积比例和 RGB 差异定位需要回看的动作。阈值提示用于筛查，不代表风格评分。
 - metrics 中每个动作的 peak.shape 为相邻帧轮廓的 1−IoU，travel 为质心移动像素，luma 为重合像素的平均亮度变化。峰值后跟方向和帧序号。循环记录依次给出方向、末帧到首帧的三个差值、t=0 到 t=1 的三个差值。baselineLoops 对含差值的端点追加同一原型检查，区分原有变化和新增变化。
-- SDK 6 及旧版构建 12、13、14、16、17、18 和 19 的 `audit` 和 `export` 在 `report.json` 中提供 `colourContinuity`，快速预览不做此项测量。每套配色在无描边平涂下记录 15 个动作的代表帧，另查 `lieDown` 第 18 帧、`sleep` 第 1 帧、`wake` 第 8 帧和 `spinFall` 第 43 帧。每帧保留八向数据，合并各方向的不透明像素后计算占比。站立时占比至少 5% 的颜色，若最低占比降至站立时的四分之一或以下，会提示复核最低点。没有达到 5% 的颜色时也会提示。独立评审须逐帧查看前后变化，在 `review.json` 中按原顺序逐条记录原因。正常遮挡也可能让占比下降，斑纹换位置却可能不改变占比。没有提示也要目视复核。较旧构建支持的非长毛猫模板须手动完成全部检查。
+- SDK 7、SDK 6 及旧版构建 12、13、14、16、17、18 和 19 的 `audit` 和 `export` 在 `report.json` 中提供 `colourContinuity`，快速预览不做此项测量。每套配色在无描边平涂下记录 15 个动作的代表帧，另查 `lieDown` 第 18 帧、`sleep` 第 1 帧、`wake` 第 8 帧和 `spinFall` 第 43 帧。每帧保留八向数据，合并各方向的不透明像素后计算占比。站立时占比至少 5% 的颜色，若最低占比降至站立时的四分之一或以下，会提示复核最低点。没有达到 5% 的颜色时也会提示。独立评审须逐帧查看前后变化，在 `review.json` 中按原顺序逐条记录原因。正常遮挡也可能让占比下降，斑纹换位置却可能不改变占比。没有提示也要目视复核。较旧构建支持的非长毛猫模板须手动完成全部检查。
 - motion 项标出转向和反向时全身变化最明显的帧，不能排除局部脚尖闪动。复核暗色脚部、耳背、胡须和交叉遮挡。若需实机测试，在用户同意后从 Meow 内的 Add file 导入副本。
 - 非有限姿态、空帧、逐帧画面触边、未改模板抽样不一致、全部色区同色、控制器状态异常或覆盖不足会阻止导出。未通过时保留已有记录，调整后用新的路径重试。artReview 默认 pending，人工观察另行记录。

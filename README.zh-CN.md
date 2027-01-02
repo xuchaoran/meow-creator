@@ -1,12 +1,14 @@
 # Meow Creator
 
+Meow 1.1.0 的 macOS 和 Windows 版均提供[五个新模板](references/companion.md)。请用本机安装的 Meow 生成模板。Meow 1.0.0（构建 1，SDK 6）仍可使用此前的模板。
+
 [English](README.md) · [下载 Meow](https://meow.xuchaoran.com/) · [创作指南](https://meow.xuchaoran.com/meow-creator)
 
 和能操作本机的 AI 助手聊聊你想要的桌宠。先看动画，再调整细节。完成质检后，把生成的 `.meow` 文件导入 macOS 或 Windows 版 Meow。
 
 ## 第一次制作
 
-1. 安装 Meow 并登录桌面。Meow 1.0.0（构建 1）内置 Creator SDK 6。
+1. 安装 Meow 并登录桌面。Meow 1.1.0（构建 2）内置 Creator SDK 7。
 2. 把下面这段话发给能在本机安装 Skill、运行命令的 AI 助手。
 
 > 请从 https://github.com/xuchaoran/meow-creator 安装 meow-creator Skill，调用本机的 Meow。做一只叫 Tobby 的椒盐色雪纳瑞，胡须是银白色。保持 Meow 的圆润风格。先给我看走路和转身的动态预览。交付前检查美术、动作和每一帧，全部通过后再给我 .meow 文件。
@@ -22,4 +24,4 @@
 - **macOS 14 及以上**可直接用 [Mac 启动脚本](references/workflow.md#macos) 调用本机 Meow。
 - **Windows** 的[自动验收脚本](references/workflow.md#windows)需要 Node.js 22。自动生成逐帧图板另需本机的 Playwright 与 Microsoft Edge。只在 Meow 里预览、导入角色无需安装 Node。
 
-SDK 6 支持创建[格式 1.0](references/pet-format.md) 的角色，也可读取旧版 R3、R4 和 R5 文件。转换时请保留原件。旧版程序可能显示更大的版本号，创作前请先用 `validate` 确认 SDK 和文件格式。[验收流程](references/self-check.md)覆盖造型拼接感、不同角度与动作下的毛色连续性和逐帧动作。
+SDK 7 支持创建[格式 1.0](references/pet-format.md) 的角色，也可读取旧版 R3、R4 和 R5 文件。转换时请保留原件。旧版程序可能显示更大的版本号，创作前请先用 `validate` 确认 SDK 和文件格式。[验收流程](references/self-check.md)覆盖造型拼接感、不同角度与动作下的毛色连续性和逐帧动作。

@@ -72,21 +72,24 @@ function checklist(report, review, selected) {
   const sdk6 = report.sdk === 6 && report.petFormat === '1.0' && (
     (report.version === '1.0.0' && report.build === 1) ||
     (report.version === '1.5.0' && report.build === 19))
+  const sdk7 = report.sdk === 7 && report.petFormat === '1.0' && report.version === '1.1.0' && report.build === 2
+  const companion = ['shiba','stoat','knitscarf','bandana','heroscarf'].includes(report.template)
+  requireCheck(!companion || sdk7, 'Companion profiles need a fresh SDK 7 audit.')
   // The SDK reports the starter key. In Format 1.0 both portable starters
   // have template "portable" in the file. Only "hybrid" uses plug-ins.
   const hybrid = report.template === 'hybrid'
   const portable = report.template === 'portable' || hybrid
-  requireCheck(!hybrid || sdk6 || sdk5, 'Hybrid profiles need a fresh SDK 6 or SDK 5 audit.')
-  requireCheck(!portable || sdk6 || sdk5 || sdk4, 'Portable profiles need a fresh SDK 6, 5 or 4 audit.')
-  const selection = String(report.build) + (report.sdk === 6 ? '/6' : '')
+  requireCheck(!hybrid || sdk7 || sdk6 || sdk5, 'Hybrid profiles need a fresh SDK 7, 6 or 5 audit.')
+  requireCheck(!portable || sdk7 || sdk6 || sdk5 || sdk4, 'Portable profiles need a fresh SDK 7, 6, 5 or 4 audit.')
+  const selection = String(report.build) + (sdk7 ? '/7' : sdk6 ? '/6' : '')
   requireCheck(selection === selected, 'The report and selected app must use the same release or test build and SDK.')
-  requireCheck(sdk6 || (report.sdk !== 6 && report.petFormat === undefined), 'Check the report SDK and pet format.')
+  requireCheck(sdk7 || sdk6 || (report.sdk < 6 && report.petFormat === undefined), 'Check the report SDK and pet format.')
   requireCheck(hybrid || report.plugins === undefined, 'Unexpected plug-in measurements.')
-  const current = sdk6 || sdk5 || sdk4 || (report.version === '1.1.4' && report.build === 14) ||
+  const current = sdk7 || sdk6 || sdk5 || sdk4 || (report.version === '1.1.4' && report.build === 14) ||
     (report.version === '1.1.3' && report.build === 13) ||
     (report.version === '1.1.2' && report.build === 12)
   requireCheck(report.template !== 'longhair' || current, 'Longhair needs a fresh Meow 1.1.4, 1.1.3 or 1.1.2 audit on SDK 3. On SDK 4, use Meow 1.2.0. On SDK 5, use Meow 1.5.0 or 1.3.0.')
-  requireCheck(report.sdk === (sdk6 ? 6 : sdk5 ? 5 : sdk4 ? 4 : 3) && (current || (report.version === '1.1.1' && report.build === 11) ||
+  requireCheck(report.sdk === (sdk7 ? 7 : sdk6 ? 6 : sdk5 ? 5 : sdk4 ? 4 : 3) && (current || (report.version === '1.1.1' && report.build === 11) ||
     (report.version === '1.1.0' && [9,10].includes(report.build) && (report.build !== 9 || report.template !== 'longhair'))) && report.mode === 'all-coats' &&
     report.passed === true && report.errors.length === 0 && report.importRoundTrip === true &&
     report.style.status !== 'blocked' && report.species.status !== 'blocked' &&
@@ -114,6 +117,15 @@ function checklist(report, review, selected) {
   // These observations are shared by all coats. The per-coat checks still apply.
   if (portable) result.portableReview = {skeleton:'', geometry:'', animation:'', effects:'', sounds:''}
   if (hybrid) result.pluginReview = pluginChecklist(report.plugins)
+  if (companion) {
+    const checks = report.species.checks || []
+    const required = ['model', 'palettes']
+    if (report.template === 'stoat') required.push('audio')
+    if (['knitscarf', 'bandana', 'heroscarf'].includes(report.template)) required.push('cloth')
+    requireCheck(report.species.rule === report.template &&
+      required.every(id=>checks.some(c=>c.id===id && c.pass===true)), 'Incomplete companion model checks.')
+    result.companionReview = {surface:'',transitions:'',voice:''}
+  }
   return result
 }
 
@@ -292,6 +304,15 @@ function beginMotion(log, expected) {
 function verifyDelivery(log, expected) {
   verifyArt(log, expected)
   verifyMotion(log)
+  if (expected.companionReview) {
+    const record = log.companionReview
+    const notes = new Set()
+    for (const key of Object.keys(expected.companionReview)) {
+      evidence(record && record[key], 'companion '+key)
+      notes.add(record[key].trim().toLowerCase())
+    }
+    requireCheck(notes.size===3,'Record distinct surface, transition and voice observations.')
+  }
   verifyPortable(log, expected)
   verifyPlugins(log, expected)
   return {sha256:expected.fileSHA256,coats:expected.coats.length,records:'complete'}

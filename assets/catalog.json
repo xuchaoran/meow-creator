@@ -166,5 +166,40 @@
     "group": "Hybrid",
     "coats": 1,
     "template": "portable"
+  },
+  {
+    "key": "shiba",
+    "name": "Shiba Inu",
+    "group": "Dogs",
+    "coats": 4,
+    "template": "companion"
+  },
+  {
+    "key": "stoat",
+    "name": "Stoat",
+    "group": "Wildlife",
+    "coats": 4,
+    "template": "companion"
+  },
+  {
+    "key": "knitscarf",
+    "name": "Knitted Scarf Cat",
+    "group": "Cats",
+    "coats": 6,
+    "template": "companion"
+  },
+  {
+    "key": "bandana",
+    "name": "Bandana Cat",
+    "group": "Cats",
+    "coats": 6,
+    "template": "companion"
+  },
+  {
+    "key": "heroscarf",
+    "name": "Hero Scarf Cat",
+    "group": "Cats",
+    "coats": 6,
+    "template": "companion"
   }
 ]

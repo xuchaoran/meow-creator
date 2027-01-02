@@ -2,7 +2,7 @@
 
 [带插件的独立角色](hybrid.md)和[纯数据独立角色](portable.md)可参照下表选择体型、五官、配色与动作基准。按[关节](portable-joints.md)和[形体](portable-geometry.md)规范编写自己的数据。
 
-Meow SDK 6 除了两种独立角色起始设计外，还有 22 个原生及专用模板，包含沿用缅因猫骨架的[长毛家猫](longhair.md)。下表保留 18 个参考角色的尺寸。另见 [Studio 猫科](studio.md)、[企鹅和小象的关节模型](articulated.md)与[构建 9 配色实测表](style-samples.md)。先按[分物种造型](#分物种造型)选主参考，再看[比例表](#比例表)和[配色](#配色与光照)。包中可以修改的字段以[文件规范](pet-format.md)与 [JSON Schema](meow.schema.json) 为准。
+SDK 7 在 SDK 6 的基础上新增了[五个伴侣模板](companion.md)。Meow SDK 6 除了两种独立角色起始设计外，还有 22 个原生及专用模板，包含沿用缅因猫骨架的[长毛家猫](longhair.md)。下表保留 18 个参考角色的尺寸。另见 [Studio 猫科](studio.md)、[企鹅和小象的关节模型](articulated.md)与[构建 9 配色实测表](style-samples.md)。先按[分物种造型](#分物种造型)选主参考，再看[比例表](#比例表)和[配色](#配色与光照)。包中可以修改的字段以[文件规范](pet-format.md)与 [JSON Schema](meow.schema.json) 为准。
 
 ## 取样和坐标
 

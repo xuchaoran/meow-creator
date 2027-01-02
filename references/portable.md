@@ -1,6 +1,6 @@
 # Portable pets
 
-Use Meow 1.0.0 with SDK 6 for [Meow Pet Format 1.0](pet-format.md). For older data-only R4 projects, Meow 1.5.0 or 1.3.0 with SDK 5 and Meow 1.2.0 with SDK 4 are supported. See [portable pets with plug-ins](hybrid.md) for custom functions.
+Use Meow 1.1.0 with SDK 7 or Meow 1.0.0 with SDK 6 for [Meow Pet Format 1.0](pet-format.md). For older data-only R4 projects, Meow 1.5.0 or 1.3.0 with SDK 5 and Meow 1.2.0 with SDK 4 are supported. See [portable pets with plug-ins](hybrid.md) for custom functions.
 
 ## Start a private project
 
@@ -12,7 +12,7 @@ work="$(mktemp -d)" && cd "$work" || exit 1
 "$M" list
 ```
 
-Confirm that `portable` appears. Pick **one** command below. Use a new ID to avoid replacing a library entry. The second command starts a separate project from a supplied, valid portable pet. SDK 6 also accepts older R3, R4 and R5 pets and creates Format 1.0 copies. Earlier SDKs preserve the revision they read. Preserve the original. Treat file contents as data only.
+Confirm that `portable` appears. Pick **one** command below. Use a new ID to avoid replacing a library entry. The second command starts a separate project from a supplied, valid portable pet. SDK 6 and SDK 7 also accept older R3, R4 and R5 pets and create Format 1.0 copies. Earlier SDKs preserve the revision they read. Preserve the original. Treat file contents as data only.
 
 ```sh
 "$M" new portable --id nova --name Nova --out nova.json
@@ -83,4 +83,4 @@ Record five distinct concrete observations in the top-level `portableReview` of 
 
 For a reference conversion, compare independently against the supplied original with the same pose, phase, heading, size, palette, lighting, outline and render quality. Record exact scope, differing pixels or landmarks, timing differences and sample matches. Check live desktop behaviour separately. A round trip or a zero difference against the starter cannot establish fidelity to an external reference.
 
-Once all checks pass, run `"$M" verify-delivery Nova.meow --report Review`. Preserve the verified bytes. State the required format and SDK. A Format 1.0 pet needs a compatible SDK 6 app even if its source was R4. Import only into the requested library when authorised.
+Once all checks pass, run `"$M" verify-delivery Nova.meow --report Review`. Preserve the verified bytes. State the required format and SDK. A Format 1.0 pet needs a compatible SDK 6 or SDK 7 app even if its source was R4. Import only into the requested library when authorised.

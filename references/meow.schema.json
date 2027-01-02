@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Meow Pet Format 1.0 and legacy R3, R4 and R5 profiles",
-  "description": "Creator SDK 6 writes Meow Pet Format 1.0. Legacy readers use schema 2. Run the matching SDK to check the 131072-byte limit, duplicate keys, labels, references, operator syntax, resource limits, audio and rendering. The SDK also checks plug-in grammar, call sites and module activation.",
+  "description": "Creator SDK 7 adds companion starters. SDK 6 and 7 write Meow Pet Format 1.0. Legacy readers use schema 2. Run the matching SDK to check the 131072-byte limit, duplicate keys, labels, references, operator syntax, resource limits, audio and rendering. The SDK also checks plug-in grammar, call sites and module activation.",
   "$defs": {
     "id": {
       "type": "string",
@@ -4490,6 +4490,530 @@
         "clips"
       ],
       "additionalProperties": false
+    },
+    "companionColors1": {
+      "type": "object",
+      "properties": {
+        "brow": {
+          "$ref": "#/$defs/color"
+        },
+        "cream": {
+          "$ref": "#/$defs/color"
+        },
+        "eye": {
+          "$ref": "#/$defs/color"
+        },
+        "fur": {
+          "$ref": "#/$defs/color"
+        },
+        "inner": {
+          "$ref": "#/$defs/color"
+        },
+        "jaw": {
+          "$ref": "#/$defs/color"
+        },
+        "lid": {
+          "$ref": "#/$defs/color"
+        },
+        "mouth": {
+          "$ref": "#/$defs/color"
+        },
+        "nose": {
+          "$ref": "#/$defs/color"
+        },
+        "pupil": {
+          "$ref": "#/$defs/color"
+        },
+        "rim": {
+          "$ref": "#/$defs/color"
+        },
+        "saddle": {
+          "$ref": "#/$defs/color"
+        },
+        "smile": {
+          "$ref": "#/$defs/color"
+        },
+        "tongue": {
+          "$ref": "#/$defs/color"
+        },
+        "warm": {
+          "$ref": "#/$defs/color"
+        }
+      },
+      "required": [
+        "brow",
+        "cream",
+        "eye",
+        "fur",
+        "inner",
+        "jaw",
+        "lid",
+        "mouth",
+        "nose",
+        "pupil",
+        "rim",
+        "saddle",
+        "smile",
+        "tongue",
+        "warm"
+      ],
+      "additionalProperties": false
+    },
+    "companionColors2": {
+      "type": "object",
+      "properties": {
+        "back": {
+          "$ref": "#/$defs/color"
+        },
+        "eye": {
+          "$ref": "#/$defs/color"
+        },
+        "fur": {
+          "$ref": "#/$defs/color"
+        },
+        "inner": {
+          "$ref": "#/$defs/color"
+        },
+        "jaw": {
+          "$ref": "#/$defs/color"
+        },
+        "lid": {
+          "$ref": "#/$defs/color"
+        },
+        "mouth": {
+          "$ref": "#/$defs/color"
+        },
+        "nose": {
+          "$ref": "#/$defs/color"
+        },
+        "pale": {
+          "$ref": "#/$defs/color"
+        },
+        "patch": {
+          "$ref": "#/$defs/color"
+        },
+        "pupil": {
+          "$ref": "#/$defs/color"
+        },
+        "rim": {
+          "$ref": "#/$defs/color"
+        },
+        "smile": {
+          "$ref": "#/$defs/color"
+        },
+        "tip": {
+          "$ref": "#/$defs/color"
+        },
+        "tongue": {
+          "$ref": "#/$defs/color"
+        }
+      },
+      "required": [
+        "back",
+        "eye",
+        "fur",
+        "inner",
+        "jaw",
+        "lid",
+        "mouth",
+        "nose",
+        "pale",
+        "patch",
+        "pupil",
+        "rim",
+        "smile",
+        "tip",
+        "tongue"
+      ],
+      "additionalProperties": false
+    },
+    "companionColors3": {
+      "type": "object",
+      "properties": {
+        "back": {
+          "$ref": "#/$defs/color"
+        },
+        "eye": {
+          "$ref": "#/$defs/color"
+        },
+        "fur": {
+          "$ref": "#/$defs/color"
+        },
+        "inner": {
+          "$ref": "#/$defs/color"
+        },
+        "jaw": {
+          "$ref": "#/$defs/color"
+        },
+        "lid": {
+          "$ref": "#/$defs/color"
+        },
+        "mouth": {
+          "$ref": "#/$defs/color"
+        },
+        "nose": {
+          "$ref": "#/$defs/color"
+        },
+        "outline": {
+          "$ref": "#/$defs/color"
+        },
+        "pale": {
+          "$ref": "#/$defs/color"
+        },
+        "patch": {
+          "$ref": "#/$defs/color"
+        },
+        "pupil": {
+          "$ref": "#/$defs/color"
+        },
+        "rim": {
+          "$ref": "#/$defs/color"
+        },
+        "smile": {
+          "$ref": "#/$defs/color"
+        },
+        "tip": {
+          "$ref": "#/$defs/color"
+        },
+        "tongue": {
+          "$ref": "#/$defs/color"
+        }
+      },
+      "required": [
+        "back",
+        "eye",
+        "fur",
+        "inner",
+        "jaw",
+        "lid",
+        "mouth",
+        "nose",
+        "outline",
+        "pale",
+        "patch",
+        "pupil",
+        "rim",
+        "smile",
+        "tip",
+        "tongue"
+      ],
+      "additionalProperties": false
+    },
+    "companionColors4": {
+      "type": "object",
+      "properties": {
+        "eye": {
+          "$ref": "#/$defs/color"
+        },
+        "fur": {
+          "$ref": "#/$defs/color"
+        },
+        "lid": {
+          "$ref": "#/$defs/color"
+        },
+        "mouth": {
+          "$ref": "#/$defs/color"
+        },
+        "nose": {
+          "$ref": "#/$defs/color"
+        },
+        "pupil": {
+          "$ref": "#/$defs/color"
+        },
+        "rim": {
+          "$ref": "#/$defs/color"
+        },
+        "scarf": {
+          "$ref": "#/$defs/color"
+        },
+        "scarf2": {
+          "$ref": "#/$defs/color"
+        },
+        "scarfDark": {
+          "$ref": "#/$defs/color"
+        },
+        "scarfLight": {
+          "$ref": "#/$defs/color"
+        }
+      },
+      "required": [
+        "eye",
+        "fur",
+        "lid",
+        "mouth",
+        "nose",
+        "pupil",
+        "rim",
+        "scarf",
+        "scarf2",
+        "scarfDark",
+        "scarfLight"
+      ],
+      "additionalProperties": false
+    },
+    "companionColors5": {
+      "type": "object",
+      "properties": {
+        "eye": {
+          "$ref": "#/$defs/color"
+        },
+        "fur": {
+          "$ref": "#/$defs/color"
+        },
+        "lid": {
+          "$ref": "#/$defs/color"
+        },
+        "mouth": {
+          "$ref": "#/$defs/color"
+        },
+        "nose": {
+          "$ref": "#/$defs/color"
+        },
+        "pupil": {
+          "$ref": "#/$defs/color"
+        },
+        "rim": {
+          "$ref": "#/$defs/color"
+        },
+        "scarf": {
+          "$ref": "#/$defs/color"
+        },
+        "scarf2": {
+          "$ref": "#/$defs/color"
+        },
+        "scarfDark": {
+          "$ref": "#/$defs/color"
+        },
+        "scarfLight": {
+          "$ref": "#/$defs/color"
+        },
+        "tabbyBand": {
+          "$ref": "#/$defs/color"
+        }
+      },
+      "required": [
+        "eye",
+        "fur",
+        "lid",
+        "mouth",
+        "nose",
+        "pupil",
+        "rim",
+        "scarf",
+        "scarf2",
+        "scarfDark",
+        "scarfLight",
+        "tabbyBand"
+      ],
+      "additionalProperties": false
+    },
+    "companionColors6": {
+      "type": "object",
+      "properties": {
+        "eye": {
+          "$ref": "#/$defs/color"
+        },
+        "fur": {
+          "$ref": "#/$defs/color"
+        },
+        "lid": {
+          "$ref": "#/$defs/color"
+        },
+        "mouth": {
+          "$ref": "#/$defs/color"
+        },
+        "nose": {
+          "$ref": "#/$defs/color"
+        },
+        "outline": {
+          "$ref": "#/$defs/color"
+        },
+        "pupil": {
+          "$ref": "#/$defs/color"
+        },
+        "rim": {
+          "$ref": "#/$defs/color"
+        },
+        "scarf": {
+          "$ref": "#/$defs/color"
+        },
+        "scarf2": {
+          "$ref": "#/$defs/color"
+        },
+        "scarfDark": {
+          "$ref": "#/$defs/color"
+        },
+        "scarfLight": {
+          "$ref": "#/$defs/color"
+        }
+      },
+      "required": [
+        "eye",
+        "fur",
+        "lid",
+        "mouth",
+        "nose",
+        "outline",
+        "pupil",
+        "rim",
+        "scarf",
+        "scarf2",
+        "scarfDark",
+        "scarfLight"
+      ],
+      "additionalProperties": false
+    },
+    "companionColors7": {
+      "type": "object",
+      "properties": {
+        "eye": {
+          "$ref": "#/$defs/color"
+        },
+        "fur": {
+          "$ref": "#/$defs/color"
+        },
+        "lid": {
+          "$ref": "#/$defs/color"
+        },
+        "mouth": {
+          "$ref": "#/$defs/color"
+        },
+        "nose": {
+          "$ref": "#/$defs/color"
+        },
+        "pupil": {
+          "$ref": "#/$defs/color"
+        },
+        "rim": {
+          "$ref": "#/$defs/color"
+        },
+        "scarf": {
+          "$ref": "#/$defs/color"
+        },
+        "scarfDark": {
+          "$ref": "#/$defs/color"
+        },
+        "scarfLight": {
+          "$ref": "#/$defs/color"
+        }
+      },
+      "required": [
+        "eye",
+        "fur",
+        "lid",
+        "mouth",
+        "nose",
+        "pupil",
+        "rim",
+        "scarf",
+        "scarfDark",
+        "scarfLight"
+      ],
+      "additionalProperties": false
+    },
+    "companionColors8": {
+      "type": "object",
+      "properties": {
+        "eye": {
+          "$ref": "#/$defs/color"
+        },
+        "fur": {
+          "$ref": "#/$defs/color"
+        },
+        "lid": {
+          "$ref": "#/$defs/color"
+        },
+        "mouth": {
+          "$ref": "#/$defs/color"
+        },
+        "nose": {
+          "$ref": "#/$defs/color"
+        },
+        "pupil": {
+          "$ref": "#/$defs/color"
+        },
+        "rim": {
+          "$ref": "#/$defs/color"
+        },
+        "scarf": {
+          "$ref": "#/$defs/color"
+        },
+        "scarfDark": {
+          "$ref": "#/$defs/color"
+        },
+        "scarfLight": {
+          "$ref": "#/$defs/color"
+        },
+        "tabbyBand": {
+          "$ref": "#/$defs/color"
+        }
+      },
+      "required": [
+        "eye",
+        "fur",
+        "lid",
+        "mouth",
+        "nose",
+        "pupil",
+        "rim",
+        "scarf",
+        "scarfDark",
+        "scarfLight",
+        "tabbyBand"
+      ],
+      "additionalProperties": false
+    },
+    "companionColors9": {
+      "type": "object",
+      "properties": {
+        "eye": {
+          "$ref": "#/$defs/color"
+        },
+        "fur": {
+          "$ref": "#/$defs/color"
+        },
+        "lid": {
+          "$ref": "#/$defs/color"
+        },
+        "mouth": {
+          "$ref": "#/$defs/color"
+        },
+        "nose": {
+          "$ref": "#/$defs/color"
+        },
+        "outline": {
+          "$ref": "#/$defs/color"
+        },
+        "pupil": {
+          "$ref": "#/$defs/color"
+        },
+        "rim": {
+          "$ref": "#/$defs/color"
+        },
+        "scarf": {
+          "$ref": "#/$defs/color"
+        },
+        "scarfDark": {
+          "$ref": "#/$defs/color"
+        },
+        "scarfLight": {
+          "$ref": "#/$defs/color"
+        }
+      },
+      "required": [
+        "eye",
+        "fur",
+        "lid",
+        "mouth",
+        "nose",
+        "outline",
+        "pupil",
+        "rim",
+        "scarf",
+        "scarfDark",
+        "scarfLight"
+      ],
+      "additionalProperties": false
     }
   },
   "oneOf": [
@@ -7812,6 +8336,671 @@
         "sounds",
         "coats",
         "plugins"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "format": {
+          "const": "meow.pet"
+        },
+        "version": {
+          "const": "1.0"
+        },
+        "template": {
+          "const": "companion"
+        },
+        "model": {
+          "const": "shiba"
+        },
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "$ref": "#/$defs/name"
+        },
+        "scale": {
+          "type": "number",
+          "minimum": 0.8,
+          "maximum": 1.2
+        },
+        "coats": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 4,
+          "uniqueItems": true,
+          "items": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "enum": [
+                      "shiba",
+                      "shiba-black",
+                      "shiba-cream",
+                      "shiba-sesame"
+                    ]
+                  },
+                  "name": {
+                    "$ref": "#/$defs/canineCoatName"
+                  },
+                  "colors": {
+                    "$ref": "#/$defs/companionColors1"
+                  }
+                },
+                "required": [
+                  "id",
+                  "name",
+                  "colors"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          },
+          "description": "The SDK requires distinct coat IDs."
+        },
+        "sounds": {
+          "type": "object",
+          "properties": {
+            "preset": {
+              "const": "dog"
+            }
+          },
+          "required": [
+            "preset"
+          ],
+          "additionalProperties": false,
+          "description": "Keep all fields and sample bytes of the matching SDK 7 voice preset."
+        }
+      },
+      "required": [
+        "format",
+        "version",
+        "template",
+        "model",
+        "id",
+        "name",
+        "scale",
+        "coats",
+        "sounds"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "format": {
+          "const": "meow.pet"
+        },
+        "version": {
+          "const": "1.0"
+        },
+        "template": {
+          "const": "companion"
+        },
+        "model": {
+          "const": "stoat"
+        },
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "$ref": "#/$defs/name"
+        },
+        "scale": {
+          "type": "number",
+          "minimum": 0.8,
+          "maximum": 1.2
+        },
+        "coats": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 4,
+          "uniqueItems": true,
+          "items": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "enum": [
+                      "stoat",
+                      "stoat-spring",
+                      "stoat-mint"
+                    ]
+                  },
+                  "name": {
+                    "$ref": "#/$defs/canineCoatName"
+                  },
+                  "colors": {
+                    "$ref": "#/$defs/companionColors2"
+                  }
+                },
+                "required": [
+                  "id",
+                  "name",
+                  "colors"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "enum": [
+                      "stoat-ermine"
+                    ]
+                  },
+                  "name": {
+                    "$ref": "#/$defs/canineCoatName"
+                  },
+                  "colors": {
+                    "$ref": "#/$defs/companionColors3"
+                  }
+                },
+                "required": [
+                  "id",
+                  "name",
+                  "colors"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          },
+          "description": "The SDK requires distinct coat IDs."
+        },
+        "sounds": {
+          "type": "object",
+          "properties": {
+            "preset": {
+              "const": "stoat"
+            },
+            "loud": {
+              "const": [
+                "stoat1",
+                "stoat2",
+                "stoat3"
+              ]
+            },
+            "soft": {
+              "const": [
+                "stoatlow1",
+                "stoatlow2"
+              ]
+            },
+            "happy": {
+              "const": "stoatdook"
+            },
+            "sleep": {
+              "const": "hamsleep"
+            },
+            "again": {
+              "const": 0.26
+            },
+            "loop": {
+              "const": [
+                0.1,
+                2
+              ]
+            },
+            "samples": {
+              "type": "object",
+              "properties": {
+                "stoat1": {
+                  "$ref": "#/$defs/portableMP3"
+                },
+                "stoat2": {
+                  "$ref": "#/$defs/portableMP3"
+                },
+                "stoat3": {
+                  "$ref": "#/$defs/portableMP3"
+                },
+                "stoatlow1": {
+                  "$ref": "#/$defs/portableMP3"
+                },
+                "stoatlow2": {
+                  "$ref": "#/$defs/portableMP3"
+                },
+                "stoatdook": {
+                  "$ref": "#/$defs/portableMP3"
+                }
+              },
+              "required": [
+                "stoat1",
+                "stoat2",
+                "stoat3",
+                "stoatlow1",
+                "stoatlow2",
+                "stoatdook"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "preset",
+            "loud",
+            "soft",
+            "happy",
+            "sleep",
+            "again",
+            "loop",
+            "samples"
+          ],
+          "additionalProperties": false,
+          "description": "Keep all fields and sample bytes of the matching SDK 7 voice preset."
+        }
+      },
+      "required": [
+        "format",
+        "version",
+        "template",
+        "model",
+        "id",
+        "name",
+        "scale",
+        "coats",
+        "sounds"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "format": {
+          "const": "meow.pet"
+        },
+        "version": {
+          "const": "1.0"
+        },
+        "template": {
+          "const": "companion"
+        },
+        "model": {
+          "const": "knitscarf"
+        },
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "$ref": "#/$defs/name"
+        },
+        "scale": {
+          "type": "number",
+          "minimum": 0.8,
+          "maximum": 1.2
+        },
+        "coats": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 6,
+          "uniqueItems": true,
+          "items": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "enum": [
+                      "knitscarf",
+                      "knitscarf-grey",
+                      "knitscarf-cream",
+                      "knitscarf-brown"
+                    ]
+                  },
+                  "name": {
+                    "$ref": "#/$defs/canineCoatName"
+                  },
+                  "colors": {
+                    "$ref": "#/$defs/companionColors4"
+                  }
+                },
+                "required": [
+                  "id",
+                  "name",
+                  "colors"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "enum": [
+                      "knitscarf-orange"
+                    ]
+                  },
+                  "name": {
+                    "$ref": "#/$defs/canineCoatName"
+                  },
+                  "colors": {
+                    "$ref": "#/$defs/companionColors5"
+                  }
+                },
+                "required": [
+                  "id",
+                  "name",
+                  "colors"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "enum": [
+                      "knitscarf-white"
+                    ]
+                  },
+                  "name": {
+                    "$ref": "#/$defs/canineCoatName"
+                  },
+                  "colors": {
+                    "$ref": "#/$defs/companionColors6"
+                  }
+                },
+                "required": [
+                  "id",
+                  "name",
+                  "colors"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          },
+          "description": "The SDK requires distinct coat IDs."
+        },
+        "sounds": {
+          "type": "object",
+          "properties": {
+            "preset": {
+              "const": "cat"
+            }
+          },
+          "required": [
+            "preset"
+          ],
+          "additionalProperties": false,
+          "description": "Keep all fields and sample bytes of the matching SDK 7 voice preset."
+        }
+      },
+      "required": [
+        "format",
+        "version",
+        "template",
+        "model",
+        "id",
+        "name",
+        "scale",
+        "coats",
+        "sounds"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "format": {
+          "const": "meow.pet"
+        },
+        "version": {
+          "const": "1.0"
+        },
+        "template": {
+          "const": "companion"
+        },
+        "model": {
+          "const": "bandana"
+        },
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "$ref": "#/$defs/name"
+        },
+        "scale": {
+          "type": "number",
+          "minimum": 0.8,
+          "maximum": 1.2
+        },
+        "coats": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 6,
+          "uniqueItems": true,
+          "items": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "enum": [
+                      "bandana",
+                      "bandana-grey",
+                      "bandana-cream",
+                      "bandana-brown"
+                    ]
+                  },
+                  "name": {
+                    "$ref": "#/$defs/canineCoatName"
+                  },
+                  "colors": {
+                    "$ref": "#/$defs/companionColors4"
+                  }
+                },
+                "required": [
+                  "id",
+                  "name",
+                  "colors"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "enum": [
+                      "bandana-orange"
+                    ]
+                  },
+                  "name": {
+                    "$ref": "#/$defs/canineCoatName"
+                  },
+                  "colors": {
+                    "$ref": "#/$defs/companionColors5"
+                  }
+                },
+                "required": [
+                  "id",
+                  "name",
+                  "colors"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "enum": [
+                      "bandana-white"
+                    ]
+                  },
+                  "name": {
+                    "$ref": "#/$defs/canineCoatName"
+                  },
+                  "colors": {
+                    "$ref": "#/$defs/companionColors6"
+                  }
+                },
+                "required": [
+                  "id",
+                  "name",
+                  "colors"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          },
+          "description": "The SDK requires distinct coat IDs."
+        },
+        "sounds": {
+          "type": "object",
+          "properties": {
+            "preset": {
+              "const": "cat"
+            }
+          },
+          "required": [
+            "preset"
+          ],
+          "additionalProperties": false,
+          "description": "Keep all fields and sample bytes of the matching SDK 7 voice preset."
+        }
+      },
+      "required": [
+        "format",
+        "version",
+        "template",
+        "model",
+        "id",
+        "name",
+        "scale",
+        "coats",
+        "sounds"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "format": {
+          "const": "meow.pet"
+        },
+        "version": {
+          "const": "1.0"
+        },
+        "template": {
+          "const": "companion"
+        },
+        "model": {
+          "const": "heroscarf"
+        },
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "$ref": "#/$defs/name"
+        },
+        "scale": {
+          "type": "number",
+          "minimum": 0.8,
+          "maximum": 1.2
+        },
+        "coats": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 6,
+          "uniqueItems": true,
+          "items": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "enum": [
+                      "heroscarf",
+                      "heroscarf-grey",
+                      "heroscarf-cream",
+                      "heroscarf-brown"
+                    ]
+                  },
+                  "name": {
+                    "$ref": "#/$defs/canineCoatName"
+                  },
+                  "colors": {
+                    "$ref": "#/$defs/companionColors7"
+                  }
+                },
+                "required": [
+                  "id",
+                  "name",
+                  "colors"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "enum": [
+                      "heroscarf-orange"
+                    ]
+                  },
+                  "name": {
+                    "$ref": "#/$defs/canineCoatName"
+                  },
+                  "colors": {
+                    "$ref": "#/$defs/companionColors8"
+                  }
+                },
+                "required": [
+                  "id",
+                  "name",
+                  "colors"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "enum": [
+                      "heroscarf-white"
+                    ]
+                  },
+                  "name": {
+                    "$ref": "#/$defs/canineCoatName"
+                  },
+                  "colors": {
+                    "$ref": "#/$defs/companionColors9"
+                  }
+                },
+                "required": [
+                  "id",
+                  "name",
+                  "colors"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          },
+          "description": "The SDK requires distinct coat IDs."
+        },
+        "sounds": {
+          "type": "object",
+          "properties": {
+            "preset": {
+              "const": "cat"
+            }
+          },
+          "required": [
+            "preset"
+          ],
+          "additionalProperties": false,
+          "description": "Keep all fields and sample bytes of the matching SDK 7 voice preset."
+        }
+      },
+      "required": [
+        "format",
+        "version",
+        "template",
+        "model",
+        "id",
+        "name",
+        "scale",
+        "coats",
+        "sounds"
       ],
       "additionalProperties": false
     }
