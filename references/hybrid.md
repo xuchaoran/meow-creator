@@ -1,6 +1,6 @@
 # Portable pets with plug-ins
 
-Use Meow 1.1.0 with SDK 7 or Meow 1.0.0 with SDK 6 for [Meow Pet Format 1.0](pet-format.md). It reads earlier R5 pets and preserves their API 1 plug-ins. Use Meow 1.5.0 (Build 19) or 1.3.0 (Build 18) with SDK 5 only when targeting legacy R5. Preview and export use a temporary library.
+Use Meow 1.1.1 (Build 3) or 1.1.0 (Build 2) with SDK 7, or Meow 1.0.0 with SDK 6 for [Meow Pet Format 1.0](pet-format.md). It reads earlier R5 pets and preserves their API 1 plug-ins. Use Meow 1.5.0 (Build 19) or 1.3.0 (Build 18) with SDK 5 only when targeting legacy R5. Preview and export use a temporary library.
 
 ## Start a new project
 

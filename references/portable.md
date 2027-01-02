@@ -1,6 +1,6 @@
 # Portable pets
 
-Use Meow 1.1.0 with SDK 7 or Meow 1.0.0 with SDK 6 for [Meow Pet Format 1.0](pet-format.md). For older data-only R4 projects, Meow 1.5.0 or 1.3.0 with SDK 5 and Meow 1.2.0 with SDK 4 are supported. See [portable pets with plug-ins](hybrid.md) for custom functions.
+Use Meow 1.1.1 (Build 3) or 1.1.0 (Build 2) with SDK 7, or Meow 1.0.0 with SDK 6 for [Meow Pet Format 1.0](pet-format.md). For older data-only R4 projects, Meow 1.5.0 or 1.3.0 with SDK 5 and Meow 1.2.0 with SDK 4 are supported. See [portable pets with plug-ins](hybrid.md) for custom functions.
 
 ## Start a private project
 

@@ -1,6 +1,6 @@
 # Meow Creator
 
-Meow 1.1.0 adds [five companion starters](references/companion.md) on macOS and Windows. Use the installed app to generate a starter. Meow 1.0.0 (Build 1, SDK 6) still supports the earlier starters.
+Meow 1.1.1 (Build 3) and 1.1.0 (Build 2) support [five companion starters](references/companion.md) on macOS and Windows. Use the installed app to generate a starter. Meow 1.0.0 (Build 1, SDK 6) still supports the earlier starters.
 
 [简体中文](README.zh-CN.md) · [Get Meow](https://meow.xuchaoran.com/) · [Creator guide](https://meow.xuchaoran.com/meow-creator)
 
@@ -8,7 +8,7 @@ Tell your local AI assistant what your desktop pet should look like. Review it m
 
 ## Get started
 
-1. Install Meow and open a desktop session. Meow 1.1.0 (Build 2) includes Creator SDK 7.
+1. Install Meow and open a desktop session. Meow 1.1.1 (Build 3) includes Creator SDK 7. On macOS it also provides Quick Look thumbnails for new and existing `.meow` files.
 2. Paste this message into an assistant that can install a Skill and run commands on this computer.
 
 > Install the meow-creator Skill from https://github.com/xuchaoran/meow-creator and use it with my installed Meow app. Make a salt-and-pepper Schnauzer named Tobby with a silver-white beard. Keep Meow’s rounded style. Show me a walking and turning preview first. Check the artwork, movement and every frame before delivering the .meow file.

@@ -1,6 +1,6 @@
 # Meow Creator
 
-Meow 1.1.0 的 macOS 和 Windows 版均提供[五个新模板](references/companion.md)。请用本机安装的 Meow 生成模板。Meow 1.0.0（构建 1，SDK 6）仍可使用此前的模板。
+Meow 1.1.1（构建 3）和 1.1.0（构建 2）在 macOS 和 Windows 上均支持[五个新模板](references/companion.md)。请用本机安装的 Meow 生成模板。Meow 1.0.0（构建 1，SDK 6）仍可使用此前的模板。
 
 [English](README.md) · [下载 Meow](https://meow.xuchaoran.com/) · [创作指南](https://meow.xuchaoran.com/meow-creator)
 
@@ -8,7 +8,7 @@ Meow 1.1.0 的 macOS 和 Windows 版均提供[五个新模板](references/compan
 
 ## 第一次制作
 
-1. 安装 Meow 并登录桌面。Meow 1.1.0（构建 2）内置 Creator SDK 7。
+1. 安装 Meow 并登录桌面。Meow 1.1.1（构建 3）内置 Creator SDK 7。在 macOS 上，Quick Look 会为新旧 `.meow` 文件显示猫头缩略图。
 2. 把下面这段话发给能在本机安装 Skill、运行命令的 AI 助手。
 
 > 请从 https://github.com/xuchaoran/meow-creator 安装 meow-creator Skill，调用本机的 Meow。做一只叫 Tobby 的椒盐色雪纳瑞，胡须是银白色。保持 Meow 的圆润风格。先给我看走路和转身的动态预览。交付前检查美术、动作和每一帧，全部通过后再给我 .meow 文件。

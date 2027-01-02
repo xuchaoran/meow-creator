@@ -41,9 +41,10 @@ function read(file,limit=16777215) {
 
 function requireBuild(identity) {
   check(((identity.version==='1.0.0' && identity.sdk===6 && identity.build===1) ||
-         (identity.version==='1.1.0' && identity.sdk===7 && identity.build===2)) &&
+         (identity.version==='1.1.0' && identity.sdk===7 && identity.build===2) ||
+         (identity.version==='1.1.1' && identity.sdk===7 && identity.build===3)) &&
     identity.petFormat==='1.0' && identity.importRoundTrip===true,
-    'Select Meow 1.1.0 Build 2 with SDK 7 or Meow 1.0.0 Build 1 with SDK 6 and Pet Format 1.0.')
+    'Select Meow 1.1.1 Build 3 or 1.1.0 Build 2 with SDK 7 or Meow 1.0.0 Build 1 with SDK 6 and Pet Format 1.0.')
 }
 
 function connect(exe) {

@@ -72,7 +72,9 @@ function checklist(report, review, selected) {
   const sdk6 = report.sdk === 6 && report.petFormat === '1.0' && (
     (report.version === '1.0.0' && report.build === 1) ||
     (report.version === '1.5.0' && report.build === 19))
-  const sdk7 = report.sdk === 7 && report.petFormat === '1.0' && report.version === '1.1.0' && report.build === 2
+  const sdk7 = report.sdk === 7 && report.petFormat === '1.0' && (
+    (report.version === '1.1.1' && report.build === 3) ||
+    (report.version === '1.1.0' && report.build === 2))
   const companion = ['shiba','stoat','knitscarf','bandana','heroscarf'].includes(report.template)
   requireCheck(!companion || sdk7, 'Companion profiles need a fresh SDK 7 audit.')
   // The SDK reports the starter key. In Format 1.0 both portable starters

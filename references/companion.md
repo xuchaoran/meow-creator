@@ -1,6 +1,6 @@
 # Companion starters on macOS and Windows
 
-Use **Meow 1.1.0 (Build 2) and Creator SDK 7** for all five starters. Meow 1.0.0 with SDK 6 cannot import these files.
+Use **Meow 1.1.1 (Build 3) or 1.1.0 (Build 2) with Creator SDK 7** for all five starters. Meow 1.0.0 with SDK 6 cannot import these files.
 
 | Starter | Original coats | Details to inspect in flat colour and light |
 | --- | ---: | --- |
@@ -23,7 +23,7 @@ work="$(mktemp -d)" && cd "$work" || exit 1
 "$M" preview maple.json --out FirstLook
 ```
 
-Require `sdk=7`, `version="1.1.0"`, `build=2`, `petFormat="1.0"` and `importRoundTrip=true`. The report's template name is the starter key. The file itself uses `template="companion"` and `model` equal to that key.
+Require `sdk=7`, `petFormat="1.0"` and `importRoundTrip=true`. Match the exact version and build to the selected app, either `("1.1.1", 3)` or `("1.1.0", 2)`. Generate fresh evidence when switching builds. The report's template name is the starter key. The file itself uses `template="companion"` and `model` equal to that key.
 
 ## Edit only supported fields
 
